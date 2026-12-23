@@ -1,6 +1,7 @@
 mod csv_inspect;
 mod database;
 mod importer;
+mod stats;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};
@@ -34,6 +35,11 @@ enum Commands {
         #[arg(long, default_value = "data/exor.db")]
         db: PathBuf,
     },
+    /// İçe aktarılan maç, oran, market ve veri kalitesi özetini gösterir.
+    Stats {
+        #[arg(long, default_value = "data/exor.db")]
+        db: PathBuf,
+    },
 }
 
 fn main() -> Result<()> {
@@ -47,5 +53,6 @@ fn main() -> Result<()> {
             Ok(())
         }
         Commands::Import { csv, db } => importer::import_csv(&csv, &db),
+        Commands::Stats { db } => stats::report(&db),
     }
 }

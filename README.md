@@ -21,7 +21,7 @@ cargo run --release -- inspect --csv .\DATA.csv
 cargo run --release -- import --csv .\DATA.csv --db .\data\exor.db
 ```
 
-`import` komutu veritabanı klasörünü ve şemayı kendisi hazırlar. İçe aktarma öncesi 254 kolonlu başlık yapısı doğrulanır. Aynı veritabanına ikinci kez aktarım engellenir; yeni bir aktarım için ayrı/boş DB dosyası kullanın.
+`import` komutu veritabanı klasörünü ve şemayı kendisi hazırlar. İçe aktarma öncesi 254 kolonlu başlık yapısı doğrulanır. Aynı veritabanına ikinci kez aktarım engellenir; yeni bir aktarım için ayrı/boş DB dosyası kullanın. `stats` komutu maç/oran sayıları, tarih aralığı, lig/takım/market kapsamı, sonuç ve Tgol dağılımları ile karantina özetini SQLite üzerinden raporlar.
 
 ## Veri kuralları
 
