@@ -40,6 +40,11 @@ enum Commands {
         #[arg(long, default_value = "data/exor.db")]
         db: PathBuf,
     },
+    /// Veritabanını salt okunur modda doğrular; tablo ve indeksleri listeler.
+    Check {
+        #[arg(long, default_value = "data/exor.db")]
+        db: PathBuf,
+    },
 }
 
 fn main() -> Result<()> {
@@ -54,5 +59,6 @@ fn main() -> Result<()> {
         }
         Commands::Import { csv, db } => importer::import_csv(&csv, &db),
         Commands::Stats { db } => stats::report(&db),
+        Commands::Check { db } => stats::check(&db),
     }
 }
