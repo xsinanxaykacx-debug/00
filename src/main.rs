@@ -28,7 +28,7 @@ enum Commands {
         #[arg(long, default_value = "data/exor.db")]
         db: PathBuf,
     },
-    /// 254 kolonlu DATA.csv dosyasını normalize SQLite tablolarına aktarır.
+    /// DATA.csv başlıklarını okuyarak maç ve oran verilerini SQLite tablolarına aktarır.
     Import {
         #[arg(long, default_value = "DATA.csv")]
         csv: PathBuf,
