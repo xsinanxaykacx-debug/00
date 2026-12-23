@@ -1,7 +1,7 @@
 use anyhow::{bail, Context, Result};
 use csv::{ReaderBuilder, StringRecord};
 use rusqlite::{params, Transaction};
-use std::{fs::File, path::Path};
+use std::{collections::HashMap, fs::File, path::Path};
 
 const META_HEADERS: [&str; 21] = [
     "Tarih",
@@ -29,8 +29,21 @@ const META_HEADERS: [&str; 21] = [
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct MarketColumn {
+    index: usize,
     market: String,
     outcome: String,
+}
+
+#[derive(Debug)]
+struct CsvSchema {
+    indexes: HashMap<String, usize>,
+    markets: Vec<MarketColumn>,
+}
+
+impl CsvSchema {
+    fn index(&self, name: &str) -> usize {
+        *self.indexes.get(name).expect("validated CSV header")
+    }
 }
 
 fn normalize_result(value: &str) -> Option<&'static str> {
@@ -106,46 +119,50 @@ fn parse_date(value: &str) -> Option<String> {
     None
 }
 
-fn validate_headers(headers: &StringRecord) -> Result<Vec<MarketColumn>> {
-    if headers.len() != 254 {
-        bail!(
-            "Beklenen 254 kolon, bulunan {}. İçe aktarma durduruldu.",
-            headers.len()
-        );
-    }
-    for (index, expected) in META_HEADERS.iter().enumerate() {
-        let actual = headers.get(index).unwrap_or_default();
-        if actual.trim() != expected.trim() {
-            bail!(
-                "Kolon {} uyuşmuyor. Beklenen '{}', bulunan '{}'. İçe aktarma durduruldu.",
-                index + 1,
-                expected,
-                actual
-            );
+fn validate_headers(headers: &StringRecord) -> Result<CsvSchema> {
+    // The CSV header row is the source of truth. Metadata fields are located
+    // by name, never by a hard-coded column position.
+    let mut indexes = HashMap::with_capacity(headers.len());
+    for (index, raw_header) in headers.iter().enumerate() {
+        let header = raw_header.trim();
+        if header.is_empty() {
+            bail!("{} numaralı CSV kolonunun başlığı boş.", index + 1);
+        }
+        if indexes.insert(header.to_owned(), index).is_some() {
+            bail!("CSV içinde yinelenen kolon başlığı var: '{}'. İçe aktarma durduruldu.", header);
         }
     }
 
-    let mut markets = Vec::with_capacity(headers.len() - META_HEADERS.len());
-    for (index, header) in headers.iter().enumerate().skip(META_HEADERS.len()) {
-        let (market, outcome) = header.split_once(" | ").with_context(|| {
-            format!(
-                "{} numaralı oran kolonu 'Market | Sonuç' biçiminde değil: '{}'",
-                index + 1,
-                header
-            )
+    for required in META_HEADERS {
+        if !indexes.contains_key(required) {
+            bail!("DATA.csv içinde zorunlu başlık bulunamadı: '{}'. İçe aktarma durduruldu.", required);
+        }
+    }
+
+    let mut markets = Vec::new();
+    for (index, raw_header) in headers.iter().enumerate() {
+        let header = raw_header.trim();
+        if META_HEADERS.contains(&header) {
+            continue;
+        }
+        let (market, outcome) = header.split_once('|').with_context(|| {
+            format!("{} numaralı kolon market başlığı değil: '{}'", index + 1, header)
         })?;
         if market.trim().is_empty() || outcome.trim().is_empty() {
-            bail!(
-                "{} numaralı oran kolonunun marketi veya sonucu boş.",
-                index + 1
-            );
+            bail!("{} numaralı market kolonunun marketi veya sonucu boş: '{}'.", index + 1, header);
         }
         markets.push(MarketColumn {
+            index,
             market: market.trim().to_owned(),
             outcome: outcome.trim().to_owned(),
         });
     }
-    Ok(markets)
+
+    if markets.is_empty() {
+        bail!("DATA.csv içinde 'Market | Sonuç' biçiminde oran kolonu bulunamadı.");
+    }
+
+    Ok(CsvSchema { indexes, markets })
 }
 
 fn quarantine(
@@ -165,15 +182,15 @@ fn quarantine(
 fn import_record(
     tx: &Transaction<'_>,
     record: &StringRecord,
-    markets: &[MarketColumn],
+    schema: &CsvSchema,
     source_row: i64,
     match_stmt: &mut rusqlite::Statement<'_>,
     odds_stmt: &mut rusqlite::Statement<'_>,
     source_stmt: &mut rusqlite::Statement<'_>,
 ) -> Result<(u64, u64)> {
-    let get = |index: usize| record.get(index).unwrap_or("").trim();
+    let get = |field: &str| record.get(schema.index(field)).unwrap_or("").trim();
 
-    let date_raw = get(0);
+    let date_raw = get("Tarih");
     let date = match parse_date(date_raw) {
         Some(value) => value,
         None => {
@@ -190,9 +207,9 @@ fn import_record(
         }
     };
 
-    let ht_score = get(5);
-    let second_score = get(6);
-    let ft_score = get(7);
+    let ht_score = get("1y Skor");
+    let second_score = get("2y Skor");
+    let ft_score = get("Ms Skor");
     let (ht_home, ht_away) = parse_score(ht_score)
         .map(|(home, away)| (Some(home), Some(away)))
         .unwrap_or((None, None));
@@ -219,26 +236,29 @@ fn import_record(
         }
     }
 
-    let goal_values: Vec<Option<i64>> = (8..14)
-        .map(|index| parse_optional_i64(get(index)))
+    let goal_fields = [
+        "1y EvGol",
+        "1y DepGol",
+        "2y EvGol",
+        "2y DepGol",
+        "Ms EvGol",
+        "Ms DepGol",
+    ];
+    let goal_values: Vec<Option<i64>> = goal_fields
+        .iter()
+        .map(|field| parse_optional_i64(get(field)))
         .collect();
-    for (offset, index) in (8..14).enumerate() {
-        let raw = get(index);
+    for (offset, field) in goal_fields.iter().enumerate() {
+        let raw = get(field);
         if !raw.is_empty() && goal_values[offset].is_none() {
-            quarantine(
-                tx,
-                source_row,
-                META_HEADERS[index],
-                raw,
-                "Gol alanı tam sayıya çevrilemedi",
-            )?;
+            quarantine(tx, source_row, field, raw, "Gol alanı tam sayıya çevrilemedi")?;
         }
     }
 
-    let result_values = [(14, "1YS"), (15, "2YS"), (16, "MSS")];
+    let result_values = ["1YS", "2YS", "MSS"];
     let mut normalized_results = Vec::with_capacity(3);
-    for (index, field) in result_values {
-        let raw = get(index);
+    for field in result_values {
+        let raw = get(field);
         let normalized = normalize_result(raw);
         if !raw.is_empty() && normalized.is_none() {
             quarantine(tx, source_row, field, raw, "Sonuç kodu 1, 0 veya 2 değil")?;
@@ -246,12 +266,12 @@ fn import_record(
         normalized_results.push(normalized);
     }
 
-    let btts = match get(17).to_uppercase().as_str() {
+    let btts = match get("KGVY").to_uppercase().as_str() {
         "VAR" => Some(1_i64),
         "YOK" => Some(0_i64),
         "" => None,
         _ => {
-            quarantine(tx, source_row, "KGVY", get(17), "VAR/YOK dışında değer")?;
+            quarantine(tx, source_row, "KGVY", get("KGVY"), "VAR/YOK dışında değer")?;
             None
         }
     };
@@ -265,7 +285,7 @@ fn import_record(
         _ => None,
     };
 
-    let raw_tgol = get(18);
+    let raw_tgol = get("Tgol");
     let total_goals_group = parse_total_goals_group(raw_tgol);
     if !raw_tgol.is_empty() && total_goals_group.is_none() {
         quarantine(
@@ -320,13 +340,13 @@ fn import_record(
 
     let mut source_count = 0_u64;
     for (index, field) in [
-        (14, "1YS_raw"),
-        (15, "2YS_raw"),
-        (16, "MSS_raw"),
-        (17, "KGVY"),
-        (18, "Tgol"),
-        (19, "TÇ"),
-        (20, "MS2,5AÜ"),
+        ("1YS", "1YS_raw"),
+        ("2YS", "2YS_raw"),
+        ("MSS", "MSS_raw"),
+        ("KGVY", "KGVY"),
+        ("Tgol", "Tgol"),
+        ("TÇ", "TÇ"),
+        ("MS2,5AÜ", "MS2,5AÜ"),
     ] {
         let raw = get(index);
         if !raw.is_empty() {
@@ -336,8 +356,8 @@ fn import_record(
     }
 
     let mut odds_count = 0_u64;
-    for (offset, market) in markets.iter().enumerate() {
-        let raw = get(META_HEADERS.len() + offset);
+    for market in &schema.markets {
+        let raw = record.get(market.index).unwrap_or("").trim();
         if raw.is_empty() {
             continue;
         }
@@ -370,7 +390,7 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
         .flexible(true)
         .from_reader(file);
     let headers = reader.headers()?.clone();
-    let markets = validate_headers(&headers)?;
+    let schema = validate_headers(&headers)?;
 
     let mut connection = crate::database::open(db_path)?;
     let existing: i64 =
@@ -418,7 +438,7 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
         let (row_odds, row_source) = import_record(
             &tx,
             &record,
-            &markets,
+            &schema,
             source_row,
             &mut match_stmt,
             &mut odds_stmt,
