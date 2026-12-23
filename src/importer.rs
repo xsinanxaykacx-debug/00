@@ -27,12 +27,21 @@ fn normalize_result(value: &str) -> Option<&'static str> {
 
 fn parse_optional_i64(value: &str) -> Option<i64> {
     let value = value.trim();
-    if value.is_empty() { None } else { value.parse::<i64>().ok() }
+    if value.is_empty() {
+        None
+    } else {
+        value.parse::<i64>().ok().filter(|number| *number >= 0)
+    }
 }
 
 fn parse_score(value: &str) -> Option<(i64, i64)> {
     let (home, away) = value.trim().split_once('-')?;
-    Some((home.trim().parse().ok()?, away.trim().parse().ok()?))
+    let home = home.trim().parse::<i64>().ok()?;
+    let away = away.trim().parse::<i64>().ok()?;
+    if home < 0 || away < 0 {
+        return None;
+    }
+    Some((home, away))
 }
 
 fn parse_odd(value: &str) -> Option<f64> {
@@ -176,18 +185,25 @@ fn import_record(
         }
     };
 
-    let total_goals = match (goal_values[4], goal_values[5]) {
+    // The numeric full-time goal columns are authoritative when present.
+    // Fall back to the parsed full-time score independently for each side.
+    let ft_home_goals = goal_values[4].or(ft_home);
+    let ft_away_goals = goal_values[5].or(ft_away);
+    let total_goals = match (ft_home_goals, ft_away_goals) {
         (Some(home), Some(away)) => Some(home + away),
-        _ => match (ft_home, ft_away) {
-            (Some(home), Some(away)) => Some(home + away),
-            _ => None,
-        },
+        _ => None,
     };
 
     let raw_tgol = get(18);
     let total_goals_group = parse_total_goals_group(raw_tgol);
     if !raw_tgol.is_empty() && total_goals_group.is_none() {
-        quarantine(tx, source_row, "Tgol", raw_tgol, "Tgol değeri 01, 23, 45 veya 6+ değil")?;
+        quarantine(
+            tx,
+            source_row,
+            "Tgol",
+            raw_tgol,
+            "Tgol değeri 01, 23, 45 veya 6+ değil",
+        )?;
     }
     if let (Some(source_group), Some(score_total)) = (total_goals_group, total_goals) {
         let score_group = group_from_total(score_total);
@@ -207,18 +223,39 @@ fn import_record(
     let second_half_away_goals = goal_values[3].or(second_away);
 
     match_stmt.execute(params![
-        source_row, date, get(1), get(2), get(3), get(4),
-        ht_score, second_score, ft_score,
-        ht_home_goals, ht_away_goals, second_half_home_goals, second_half_away_goals,
-        ft_home, ft_away, normalized_results[0], normalized_results[1], normalized_results[2],
-        total_goals, total_goals_group, btts
+        source_row,
+        date,
+        get(1),
+        get(2),
+        get(3),
+        get(4),
+        ht_score,
+        second_score,
+        ft_score,
+        ht_home_goals,
+        ht_away_goals,
+        second_half_home_goals,
+        second_half_away_goals,
+        ft_home_goals,
+        ft_away_goals,
+        normalized_results[0],
+        normalized_results[1],
+        normalized_results[2],
+        total_goals,
+        total_goals_group,
+        btts
     ])?;
     let match_id = tx.last_insert_rowid();
 
     let mut source_count = 0_u64;
     for (index, field) in [
-        (14, "1YS_raw"), (15, "2YS_raw"), (16, "MSS_raw"),
-        (17, "KGVY"), (18, "Tgol"), (19, "TÇ"), (20, "MS2,5AÜ"),
+        (14, "1YS_raw"),
+        (15, "2YS_raw"),
+        (16, "MSS_raw"),
+        (17, "KGVY"),
+        (18, "Tgol"),
+        (19, "TÇ"),
+        (20, "MS2,5AÜ"),
     ] {
         let raw = get(index);
         if !raw.is_empty() {
@@ -230,15 +267,20 @@ fn import_record(
     let mut odds_count = 0_u64;
     for (offset, market) in markets.iter().enumerate() {
         let raw = get(META_HEADERS.len() + offset);
-        if raw.is_empty() { continue; }
+        if raw.is_empty() {
+            continue;
+        }
         match parse_odd(raw) {
             Some(odd) => {
                 odds_stmt.execute(params![match_id, market.market, market.outcome, odd])?;
                 odds_count += 1;
             }
             None => quarantine(
-                tx, source_row, &format!("{} | {}", market.market, market.outcome),
-                raw, "Oran sayısal değil veya 1.00'dan büyük değil",
+                tx,
+                source_row,
+                &format!("{} | {}", market.market, market.outcome),
+                raw,
+                "Oran sayısal değil veya 1.00'dan büyük değil",
             )?,
         }
     }
@@ -249,8 +291,8 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
     // Ensure schema and parent directory exist even if the user runs import directly.
     crate::database::initialize(db_path)?;
 
-    let file = File::open(csv_path)
-        .with_context(|| format!("CSV açılamadı: {}", csv_path.display()))?;
+    let file =
+        File::open(csv_path).with_context(|| format!("CSV açılamadı: {}", csv_path.display()))?;
     let mut reader = ReaderBuilder::new()
         .delimiter(b';')
         .has_headers(true)
@@ -260,9 +302,8 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
     let markets = validate_headers(&headers)?;
 
     let mut connection = crate::database::open(db_path)?;
-    let existing: i64 = connection.query_row(
-        "SELECT COUNT(*) FROM matches", [], |row| row.get(0),
-    )?;
+    let existing: i64 =
+        connection.query_row("SELECT COUNT(*) FROM matches", [], |row| row.get(0))?;
     if existing > 0 {
         bail!("Veritabanında zaten {existing} maç var. Yinelenen aktarımı önlemek için içe aktarma durduruldu. Yeniden içe aktarma için ayrı/boş DB kullanın.");
     }
@@ -275,12 +316,10 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
          first_half_result,second_half_result,full_time_result,total_goals,total_goals_group,both_teams_scored)
          VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21)"
     )?;
-    let mut odds_stmt = tx.prepare(
-        "INSERT INTO odds(match_id,market,outcome,odd) VALUES (?1,?2,?3,?4)"
-    )?;
-    let mut source_stmt = tx.prepare(
-        "INSERT INTO source_fields(match_id,field_name,raw_value) VALUES (?1,?2,?3)"
-    )?;
+    let mut odds_stmt =
+        tx.prepare("INSERT INTO odds(match_id,market,outcome,odd) VALUES (?1,?2,?3,?4)")?;
+    let mut source_stmt =
+        tx.prepare("INSERT INTO source_fields(match_id,field_name,raw_value) VALUES (?1,?2,?3)")?;
 
     let mut matches = 0_u64;
     let mut skipped_rows = 0_u64;
@@ -291,14 +330,28 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
         let record = result.with_context(|| format!("CSV satır {source_row} okunamadı"))?;
         if record.len() != headers.len() {
             let raw = record.iter().collect::<Vec<_>>().join(" | ");
-            quarantine(&tx, source_row, "__ROW__", &raw,
-                &format!("Kolon sayısı hatalı: beklenen {}, bulunan {}", headers.len(), record.len()))?;
+            quarantine(
+                &tx,
+                source_row,
+                "__ROW__",
+                &raw,
+                &format!(
+                    "Kolon sayısı hatalı: beklenen {}, bulunan {}",
+                    headers.len(),
+                    record.len()
+                ),
+            )?;
             skipped_rows += 1;
             continue;
         }
         let (row_odds, row_source) = import_record(
-            &tx, &record, &markets, source_row,
-            &mut match_stmt, &mut odds_stmt, &mut source_stmt,
+            &tx,
+            &record,
+            &markets,
+            source_row,
+            &mut match_stmt,
+            &mut odds_stmt,
+            &mut source_stmt,
         )?;
         matches += 1;
         odds += row_odds;
@@ -320,9 +373,10 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
     )?;
     tx.commit()?;
 
-    let quarantined: i64 = connection.query_row(
-        "SELECT COUNT(*) FROM import_quarantine", [], |row| row.get(0),
-    )?;
+    let quarantined: i64 =
+        connection.query_row("SELECT COUNT(*) FROM import_quarantine", [], |row| {
+            row.get(0)
+        })?;
     println!("İçe aktarma tamamlandı.");
     println!("Maç: {matches}");
     println!("Oran: {odds}");
@@ -357,7 +411,11 @@ mod tests {
     fn parses_scores() {
         assert_eq!(parse_score("1-2"), Some((1, 2)));
         assert_eq!(parse_score(" 0-0 "), Some((0, 0)));
+        assert_eq!(parse_score("-1-0"), None);
+        assert_eq!(parse_score("1--2"), None);
         assert_eq!(parse_score("1.Şub"), None);
+        assert_eq!(parse_optional_i64("-1"), None);
+        assert_eq!(parse_optional_i64("0"), Some(0));
     }
 
     #[test]
