@@ -1,41 +1,47 @@
 # EXOR Analytics
 
-Rust 2021 tabanlı maç/oran veri analiz altyapısı.
+Rust 2021 tabanlı maç/oran veri analiz motoru. Kaynak CSV'yi akış halinde okuyup SQLite'a normalize eder.
 
 ## Kaynak veri
 
-Depo köküne yerel `DATA.csv` dosyasını koyun. Kaynak CSV GitHub'a yüklenmez.
+Depo köküne yerel `DATA.csv` dosyasını koyun. Kaynak CSV GitHub'a yüklenmez; `.gitignore` içinde hariç tutulur.
+
+Kaynak düzeni:
+- 254 kolon: ilk 21 kolon maç/sonuç bilgisi, kalan 233 kolon oran alanıdır.
+- Oran başlıkları `Market | Sonuç` biçiminde ayrıştırılır. Market ve sonuç adları kaynaktan aynen alınır; eksik sonuç/market eşleri üretilmez.
+- CSV ayıracı noktalı virgüldür; oran ondalık virgülle gelebilir (ör. `2,95`).
 
 ## Windows PowerShell
 
 ```powershell
+cargo fmt --all -- --check
+cargo test --all-targets
 cargo build --release
-cargo test
 cargo run --release -- inspect --csv .\DATA.csv
-cargo run --release -- init --db .\data\exor.db
 cargo run --release -- import --csv .\DATA.csv --db .\data\exor.db
 ```
 
-İçe aktarma 254 kolonlu kaynak düzenini doğrular; ilk 21 kolonu maç/sonuç bilgisi, kalan 233 kolonu `Market | Sonuç` oran alanı olarak ele alır. Başlık yapısı beklenenden farklıysa içe aktarma başlamadan durur.
+`import` komutu veritabanı klasörünü ve şemayı kendisi hazırlar. İçe aktarma öncesi 254 kolonlu başlık yapısı doğrulanır. Aynı veritabanına ikinci kez aktarım engellenir; yeni bir aktarım için ayrı/boş DB dosyası kullanın.
 
 ## Veri kuralları
 
-- CSV noktalı virgül ayırıcıyla ve UTF-8 metin olarak okunur.
-- Oranlardaki ondalık virgül sayısal REAL değere dönüştürülür.
-- Boş oran hücreleri atlanır; sıfır veya sahte oran üretilmez.
-- 1.00 veya altı, sayısal olmayan oranlar `import_quarantine` tablosuna kaydedilir.
-- Tarih ISO `YYYY-MM-DD` biçimine çevrilir; çözümlenemeyen tarih ham haliyle tutulup karantinaya yazılır.
-- Skor metinleri ham olarak korunur; sayısal gol alanları bağımsız saklanır.
-- Kaynakta açıklaması net olmayan `Tgol`, `TÇ`, `MS2,5AÜ` değerleri `source_fields` tablosunda ham saklanır; anlamları tahmin edilmez.
-- Aynı veritabanına ikinci kez aktarım engellenir. İlk aktarım tek SQLite transaction içinde tamamlanır; hata olursa işlem geri alınır.
+- Maç bilgileri `matches`, oranlar `odds`, ham sınıflandırma/kod alanları `source_fields` tablolarında tutulur.
+- `Tgol` kaynak sınıfıdır: `01 → TG01`, `23 → TG23`, `45 → TG45`, `6+ → TG6+`. Bu değer skor toplamından türetilmez.
+- `total_goals` gerçek maç sonu skorundan hesaplanan sayısal gol toplamıdır. Kaynak `Tgol` sınıfı ile skorun sınıfı uyuşmazsa kayıt karantinaya yazılır; kaynak sınıfı esas alınır.
+- `Tgol`, `TÇ`, `MS2,5AÜ` ve ham sonuç kodları ayrıca saklanır.
+- Boş oran hücreleri için odds satırı oluşturulmaz; sıfır veya sahte oran üretilmez.
+- Ondalık virgül sayısal REAL değere çevrilir. Sayısal olmayan veya 1.00 ve altındaki oran değerleri `import_quarantine` tablosuna kaydedilir.
+- Desteklenmeyen tarih biçimleri ham haliyle tutulur ve karantinaya yazılır.
+- Kolon sayısı bozuk CSV satırları sessizce atılmaz; ham satır ve hata nedeni karantinaya yazılır.
+- İçe aktarma tek SQLite transaction içinde yürür. İşlem başarısız olursa maç/oran aktarımı geri alınır.
 - `DATA.csv` Git'e eklenmez.
 
-## Şema
+## SQLite tabloları
 
-- `matches`: maç kimliği, tarih, lig, takımlar ve skor/sonuç alanları.
+- `matches`: maç kimliği, tarih, lig, takımlar, devre/maç skorları ve sonuçlar.
 - `odds`: maç başına market/sonuç/oran satırları.
-- `source_fields`: henüz anlamı doğrulanmamış kaynak metadata alanları.
-- `import_quarantine`: bozuk veya kurala uymayan ham değerler ve nedenleri.
+- `source_fields`: kaynak sınıflandırmalarının ve ham kodların korunmuş hali.
+- `import_quarantine`: hatalı veya çözümlenemeyen ham değerler.
 - `import_runs`: tamamlanan aktarım özeti.
 
-Orijinal CSV, kaynak satır numarası (`matches.source_row`) üzerinden denetlenebilir.
+Orijinal CSV satırı `matches.source_row` üzerinden izlenebilir.
