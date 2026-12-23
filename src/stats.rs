@@ -1,5 +1,5 @@
 use anyhow::{ensure, Context, Result};
-use rusqlite::Connection;
+use rusqlite::{Connection, OpenFlags};
 use std::path::Path;
 
 use crate::database;
@@ -165,4 +165,69 @@ mod tests {
 
         assert_eq!(counts, Counts::default());
     }
+}
+
+
+/// Checks an existing SQLite database without opening it for writes.
+pub fn check(path: &Path) -> Result<()> {
+    ensure!(
+        path.is_file(),
+        "Veritabanı dosyası bulunamadı: {}",
+        path.display()
+    );
+
+    let connection = Connection::open_with_flags(
+        path,
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )
+    .with_context(|| format!("Veritabanı salt okunur açılamadı: {}", path.display()))?;
+
+    connection.busy_timeout(std::time::Duration::from_secs(30))?;
+
+    println!("EXOR ANALYTICS — SALT OKUNUR VERİTABANI KONTROLÜ");
+    println!("Dosya: {}", path.display());
+
+    let mut integrity_statement = connection.prepare("PRAGMA integrity_check")?;
+    let integrity_rows = integrity_statement.query_map([], |row| row.get::<_, String>(0))?;
+    let mut integrity_ok = true;
+    for row in integrity_rows {
+        let message = row?;
+        println!("INTEGRITY: {message}");
+        if message != "ok" {
+            integrity_ok = false;
+        }
+    }
+    ensure!(integrity_ok, "SQLite integrity_check hata bildirdi.");
+
+    println!("\nTABLOLAR VE İNDEKSLER");
+    let mut statement = connection.prepare(
+        "SELECT type, name, tbl_name
+         FROM sqlite_master
+         WHERE type IN ('table', 'index')
+           AND name NOT LIKE 'sqlite_%'
+         ORDER BY type, name",
+    )?;
+    let rows = statement.query_map([], |row| {
+        Ok((
+            row.get::<_, String>(0)?,
+            row.get::<_, String>(1)?,
+            row.get::<_, String>(2)?,
+        ))
+    })?;
+
+    let mut table_count = 0usize;
+    let mut index_count = 0usize;
+    for row in rows {
+        let (kind, name, table) = row?;
+        println!("{kind:<7} {name} (tablo: {table})");
+        match kind.as_str() {
+            "table" => table_count += 1,
+            "index" => index_count += 1,
+            _ => {}
+        }
+    }
+
+    println!("\nTOPLAM: {table_count} tablo, {index_count} indeks");
+    println!("DURUM: BAŞARILI — salt okunur kontrol tamamlandı");
+    Ok(())
 }
