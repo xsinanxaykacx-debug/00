@@ -40,6 +40,13 @@ enum Commands {
         #[arg(long, default_value = "data/exor.db")]
         db: PathBuf,
     },
+    /// CSV ve SQLite veri sayılarını salt okunur karşılaştırır.
+    Audit {
+        #[arg(long, default_value = "DATA.csv")]
+        csv: PathBuf,
+        #[arg(long, default_value = "data/exor.db")]
+        db: PathBuf,
+    },
     /// Veritabanını salt okunur modda doğrular; tablo ve indeksleri listeler.
     Check {
         #[arg(long, default_value = "data/exor.db")]
@@ -59,6 +66,7 @@ fn main() -> Result<()> {
         }
         Commands::Import { csv, db } => importer::import_csv(&csv, &db),
         Commands::Stats { db } => stats::report(&db),
+        Commands::Audit { csv, db } => importer::audit_csv(&csv, &db),
         Commands::Check { db } => stats::check(&db),
     }
 }
