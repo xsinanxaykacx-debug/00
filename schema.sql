@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS matches (
     second_half_result TEXT,
     full_time_result TEXT,
     total_goals INTEGER,
+    total_goals_group TEXT CHECK (total_goals_group IN ('TG01', 'TG23', 'TG45', 'TG6+') OR total_goals_group IS NULL),
     both_teams_scored INTEGER CHECK (both_teams_scored IN (0, 1) OR both_teams_scored IS NULL),
     season TEXT
 );

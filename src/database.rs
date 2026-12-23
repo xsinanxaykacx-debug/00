@@ -47,6 +47,7 @@ pub fn initialize(path: &Path) -> Result<()> {
     ensure_column(&connection, "matches", "second_half_score_raw", "TEXT")?;
     ensure_column(&connection, "matches", "second_half_home_goals", "INTEGER")?;
     ensure_column(&connection, "matches", "second_half_away_goals", "INTEGER")?;
+    ensure_column(&connection, "matches", "total_goals_group", "TEXT")?;
 
     connection.execute_batch("PRAGMA optimize;")?;
     Ok(())

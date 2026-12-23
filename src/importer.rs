@@ -116,6 +116,13 @@ fn import_record(
     let first_result = normalize_result(get(14));
     let second_result = normalize_result(get(15));
     let full_result = normalize_result(get(16));
+    let total_goals_group = total_goals.map(|goals| match goals {
+        0..=1 => "TG01",
+        2..=3 => "TG23",
+        4..=5 => "TG45",
+        _ => "TG6+",
+    });
+
     let btts = match get(17).to_uppercase().as_str() {
         "VAR" => Some(1_i64),
         "YOK" => Some(0_i64),
@@ -138,7 +145,7 @@ fn import_record(
         ht_score, second_score, ft_score,
         goal_values[0], goal_values[1], goal_values[2], goal_values[3],
         ft_home, ft_away, first_result, second_result, full_result,
-        total_goals, btts
+        total_goals, total_goals_group, btts
     ])?;
     let match_id = tx.last_insert_rowid();
 
@@ -256,5 +263,23 @@ mod tests {
         assert_eq!(parse_score("1-2"), Some((1, 2)));
         assert_eq!(parse_score(" 0-0 "), Some((0, 0)));
         assert_eq!(parse_score("1.Şub"), None);
+    }
+
+    #[test]
+    fn classifies_total_goals() {
+        let classify = |goals: i64| match goals {
+            0..=1 => "TG01",
+            2..=3 => "TG23",
+            4..=5 => "TG45",
+            _ => "TG6+",
+        };
+        assert_eq!(classify(0), "TG01");
+        assert_eq!(classify(1), "TG01");
+        assert_eq!(classify(2), "TG23");
+        assert_eq!(classify(3), "TG23");
+        assert_eq!(classify(4), "TG45");
+        assert_eq!(classify(5), "TG45");
+        assert_eq!(classify(6), "TG6+");
+        assert_eq!(classify(9), "TG6+");
     }
 }
