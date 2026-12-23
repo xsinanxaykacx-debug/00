@@ -1,0 +1,42 @@
+mod csv_inspect;
+mod database;
+
+use anyhow::Result;
+use clap::{Parser, Subcommand};
+use std::path::PathBuf;
+
+#[derive(Debug, Parser)]
+#[command(name = "EXOR Analytics", version, about = "Maç ve oran analiz motoru")]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Debug, Subcommand)]
+enum Commands {
+    /// CSV başlıklarını, ayraç karakterini ve örnek satırları inceler.
+    Inspect {
+        #[arg(long, default_value = "DATA.csv")]
+        csv: PathBuf,
+        #[arg(long, default_value_t = 5)]
+        sample: usize,
+    },
+    /// Analiz veritabanını ve tabloları oluşturur.
+    Init {
+        #[arg(long, default_value = "data/exor.db")]
+        db: PathBuf,
+    },
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+
+    match cli.command {
+        Commands::Inspect { csv, sample } => csv_inspect::inspect(&csv, sample),
+        Commands::Init { db } => {
+            database::initialize(&db)?;
+            println!("SQLite şeması hazır: {}", db.display());
+            Ok(())
+        }
+    }
+}
