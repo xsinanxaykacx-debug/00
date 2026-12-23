@@ -79,7 +79,7 @@ fn parse_odd(value: &str) -> Option<f64> {
 // replacement for the numeric total_goals value calculated from the score.
 fn parse_total_goals_group(value: &str) -> Option<&'static str> {
     match value.trim().replace(' ', "").as_str() {
-        "01" => Some("TG01"),
+        "1" | "01" => Some("TG01"),
         "23" => Some("TG23"),
         "45" => Some("TG45"),
         "6+" => Some("TG6+"),
@@ -273,7 +273,7 @@ fn import_record(
             source_row,
             "Tgol",
             raw_tgol,
-            "Tgol değeri 01, 23, 45 veya 6+ değil",
+            "Tgol değeri 1, 01, 23, 45 veya 6+ değil",
         )?;
     }
     if let (Some(source_group), Some(score_total)) = (total_goals_group, total_goals) {
@@ -491,6 +491,7 @@ mod tests {
 
     #[test]
     fn maps_source_tgol_codes_without_deriving_them_from_score() {
+        assert_eq!(parse_total_goals_group("1"), Some("TG01"));
         assert_eq!(parse_total_goals_group("01"), Some("TG01"));
         assert_eq!(parse_total_goals_group("23"), Some("TG23"));
         assert_eq!(parse_total_goals_group("45"), Some("TG45"));
