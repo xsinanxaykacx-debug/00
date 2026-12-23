@@ -135,7 +135,10 @@ fn validate_headers(headers: &StringRecord) -> Result<Vec<MarketColumn>> {
             )
         })?;
         if market.trim().is_empty() || outcome.trim().is_empty() {
-            bail!("{} numaralı oran kolonunun marketi veya sonucu boş.", index + 1);
+            bail!(
+                "{} numaralı oran kolonunun marketi veya sonucu boş.",
+                index + 1
+            );
         }
         markets.push(MarketColumn {
             market: market.trim().to_owned(),
@@ -197,9 +200,14 @@ fn import_record(
         .map(|(home, away)| (Some(home), Some(away)))
         .unwrap_or((None, None));
     let (ft_home, ft_away) = parse_score(ft_score)
-        .map(|(home, away)| (Some(home), Some(away))).unwrap_or((None, None));
+        .map(|(home, away)| (Some(home), Some(away)))
+        .unwrap_or((None, None));
 
-    for (field, raw) in [("1y Skor", ht_score), ("2y Skor", second_score), ("Ms Skor", ft_score)] {
+    for (field, raw) in [
+        ("1y Skor", ht_score),
+        ("2y Skor", second_score),
+        ("Ms Skor", ft_score),
+    ] {
         if !raw.is_empty() && parse_score(raw).is_none() {
             quarantine(tx, source_row, field, raw, "Skor ev-deplasman sayısal biçiminde değil")?;
         }

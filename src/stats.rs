@@ -85,11 +85,10 @@ pub fn report(path: &Path) -> Result<()> {
             ))
         },
     )?;
-    let market_count: i64 = connection.query_row(
-        "SELECT COUNT(DISTINCT market) FROM odds",
-        [],
-        |row| row.get(0),
-    )?;
+    let market_count: i64 =
+        connection.query_row("SELECT COUNT(DISTINCT market) FROM odds", [], |row| {
+            row.get(0)
+        })?;
 
     println!("EXOR ANALYTICS — VERİTABANI RAPORU");
     println!("Dosya                 : {}", path.display());
