@@ -542,6 +542,26 @@ mod tests {
     }
 
     #[test]
+    fn locates_metadata_and_market_columns_by_header_name() {
+        let mut headers = StringRecord::new();
+        headers.push_field("Maç Sonucu | 1");
+        for field in META_HEADERS.iter().rev() {
+            headers.push_field(field);
+        }
+        headers.push_field("Çifte Şans | 1-X");
+
+        let schema = validate_headers(&headers).unwrap();
+
+        assert_eq!(schema.index("Tarih"), 21);
+        assert_eq!(schema.index("Lig"), 19);
+        assert_eq!(schema.markets.len(), 2);
+        assert_eq!(schema.markets[0].index, 0);
+        assert_eq!(schema.markets[0].market, "Maç Sonucu");
+        assert_eq!(schema.markets[0].outcome, "1");
+        assert_eq!(schema.markets[1].index, 22);
+    }
+
+    #[test]
     fn parses_supported_date_formats() {
         assert_eq!(parse_date("23/12/2026").as_deref(), Some("2026-12-23"));
         assert_eq!(parse_date("2026-12-23").as_deref(), Some("2026-12-23"));
