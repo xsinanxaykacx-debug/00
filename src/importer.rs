@@ -199,10 +199,17 @@ fn import_record(
         }
     }
 
+    // Prefer the explicit numeric goal columns. If one is empty, derive only
+    // that half's values from its score field; never substitute a full-time score.
+    let ht_home_goals = goal_values[0].or(ht_home);
+    let ht_away_goals = goal_values[1].or(ht_away);
+    let second_half_home_goals = goal_values[2].or(second_home);
+    let second_half_away_goals = goal_values[3].or(second_away);
+
     match_stmt.execute(params![
         source_row, date, get(1), get(2), get(3), get(4),
         ht_score, second_score, ft_score,
-        goal_values[0], goal_values[1], goal_values[2], goal_values[3],
+        ht_home_goals, ht_away_goals, second_half_home_goals, second_half_away_goals,
         ft_home, ft_away, normalized_results[0], normalized_results[1], normalized_results[2],
         total_goals, total_goals_group, btts
     ])?;
