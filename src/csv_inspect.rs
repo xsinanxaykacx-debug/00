@@ -69,7 +69,7 @@ fn print_record(headers: &StringRecord, record: &StringRecord) {
     for (index, value) in record.iter().enumerate() {
         let name = headers.get(index).unwrap_or("<başlıksız>");
         let value = if value.len() > 120 {
-            format!("{}...", &value[..value.floor_char_boundary(120)])
+            format!("{}...", value.chars().take(120).collect::<String>())
         } else {
             value.to_string()
         };
