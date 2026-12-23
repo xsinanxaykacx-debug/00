@@ -3,8 +3,8 @@ use csv::{ReaderBuilder, StringRecord};
 use std::{fs::File, io::Read, path::Path};
 
 fn detect_delimiter(path: &Path) -> Result<u8> {
-    let mut file = File::open(path)
-        .with_context(|| format!("CSV açılamadı: {}", path.display()))?;
+    let mut file =
+        File::open(path).with_context(|| format!("CSV açılamadı: {}", path.display()))?;
     let mut buffer = [0_u8; 64 * 1024];
     let count = file.read(&mut buffer)?;
     let first_line = buffer[..count]
@@ -15,7 +15,12 @@ fn detect_delimiter(path: &Path) -> Result<u8> {
     let candidates = [b',', b';', b'\t', b'|'];
     let delimiter = candidates
         .into_iter()
-        .max_by_key(|candidate| first_line.iter().filter(|byte| **byte == *candidate).count())
+        .max_by_key(|candidate| {
+            first_line
+                .iter()
+                .filter(|byte| **byte == *candidate)
+                .count()
+        })
         .unwrap_or(b',');
 
     Ok(delimiter)
@@ -29,18 +34,22 @@ pub fn inspect(path: &Path, sample_limit: usize) -> Result<()> {
         .flexible(true)
         .from_reader(file);
 
-    let headers = reader.headers()
+    let headers = reader
+        .headers()
         .context("CSV başlık satırı okunamadı")?
         .clone();
 
     println!("Dosya: {}", path.display());
-    println!("Ayraç: {}", match delimiter {
-        b',' => "virgül (,)",
-        b';' => "noktalı virgül (;)",
-        b'\t' => "TAB",
-        b'|' => "pipe (|)",
-        _ => "bilinmiyor",
-    });
+    println!(
+        "Ayraç: {}",
+        match delimiter {
+            b',' => "virgül (,)",
+            b';' => "noktalı virgül (;)",
+            b'\t' => "TAB",
+            b'|' => "pipe (|)",
+            _ => "bilinmiyor",
+        }
+    );
     println!("Kolon sayısı: {}", headers.len());
     println!("\nKOLON BAŞLIKLARI");
 

@@ -78,7 +78,12 @@ pub fn report(path: &Path) -> Result<()> {
             SUM(CASE WHEN total_goals IS NOT NULL THEN 1 ELSE 0 END)
          FROM matches",
         [],
-        |row| Ok((row.get::<_, Option<i64>>(0)?.unwrap_or(0), row.get::<_, Option<i64>>(1)?.unwrap_or(0))),
+        |row| {
+            Ok((
+                row.get::<_, Option<i64>>(0)?.unwrap_or(0),
+                row.get::<_, Option<i64>>(1)?.unwrap_or(0),
+            ))
+        },
     )?;
     let market_count: i64 = connection.query_row(
         "SELECT COUNT(DISTINCT market) FROM odds",

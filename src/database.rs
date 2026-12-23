@@ -9,8 +9,8 @@ pub fn open(path: &Path) -> Result<Connection> {
         }
     }
 
-    let connection = Connection::open(path)
-        .with_context(|| format!("SQLite açılamadı: {}", path.display()))?;
+    let connection =
+        Connection::open(path).with_context(|| format!("SQLite açılamadı: {}", path.display()))?;
 
     connection.busy_timeout(Duration::from_secs(30))?;
     connection.execute_batch(
@@ -21,13 +21,18 @@ pub fn open(path: &Path) -> Result<Connection> {
         PRAGMA cache_size = -64000;
         PRAGMA mmap_size = 268435456;
         PRAGMA temp_store = MEMORY;
-        "
+        ",
     )?;
 
     Ok(connection)
 }
 
-fn ensure_column(connection: &Connection, table: &str, column: &str, definition: &str) -> Result<()> {
+fn ensure_column(
+    connection: &Connection,
+    table: &str,
+    column: &str,
+    definition: &str,
+) -> Result<()> {
     let mut statement = connection.prepare(&format!("PRAGMA table_info({table})"))?;
     let columns = statement.query_map([], |row| row.get::<_, String>(1))?;
     for existing in columns {
@@ -35,7 +40,9 @@ fn ensure_column(connection: &Connection, table: &str, column: &str, definition:
             return Ok(());
         }
     }
-    connection.execute_batch(&format!("ALTER TABLE {table} ADD COLUMN {column} {definition};"))?;
+    connection.execute_batch(&format!(
+        "ALTER TABLE {table} ADD COLUMN {column} {definition};"
+    ))?;
     Ok(())
 }
 
@@ -78,18 +85,20 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("legacy.db");
         let connection = Connection::open(&path).unwrap();
-        connection.execute_batch(
-            "CREATE TABLE matches (
-                match_id INTEGER PRIMARY KEY, source_row INTEGER UNIQUE,
-                match_date TEXT, kickoff TEXT, league TEXT, home_team TEXT,
-                away_team TEXT, ht_score_raw TEXT, ft_score_raw TEXT,
-                ht_home_goals INTEGER, ht_away_goals INTEGER,
-                ft_home_goals INTEGER, ft_away_goals INTEGER,
-                first_half_result TEXT, second_half_result TEXT,
-                full_time_result TEXT, total_goals INTEGER,
-                both_teams_scored INTEGER, season TEXT
-            );"
-        ).unwrap();
+        connection
+            .execute_batch(
+                "CREATE TABLE matches (
+                    match_id INTEGER PRIMARY KEY, source_row INTEGER UNIQUE,
+                    match_date TEXT, kickoff TEXT, league TEXT, home_team TEXT,
+                    away_team TEXT, ht_score_raw TEXT, ft_score_raw TEXT,
+                    ht_home_goals INTEGER, ht_away_goals INTEGER,
+                    ft_home_goals INTEGER, ft_away_goals INTEGER,
+                    first_half_result TEXT, second_half_result TEXT,
+                    full_time_result TEXT, total_goals INTEGER,
+                    both_teams_scored INTEGER, season TEXT
+                );",
+            )
+            .unwrap();
         drop(connection);
 
         initialize(&path).unwrap();

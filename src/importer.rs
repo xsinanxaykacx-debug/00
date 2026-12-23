@@ -4,9 +4,26 @@ use rusqlite::{params, Transaction};
 use std::{fs::File, path::Path};
 
 const META_HEADERS: [&str; 21] = [
-    "Tarih", "Saat", "Lig", "Ev Sahibi", "Deplasman", "1y Skor", "2y Skor",
-    "Ms Skor", "1y EvGol", "1y DepGol", "2y EvGol", "2y DepGol",
-    "Ms EvGol", "Ms DepGol", "1YS", "2YS", "MSS", "KGVY", "Tgol", "TÇ",
+    "Tarih",
+    "Saat",
+    "Lig",
+    "Ev Sahibi",
+    "Deplasman",
+    "1y Skor",
+    "2y Skor",
+    "Ms Skor",
+    "1y EvGol",
+    "1y DepGol",
+    "2y EvGol",
+    "2y DepGol",
+    "Ms EvGol",
+    "Ms DepGol",
+    "1YS",
+    "2YS",
+    "MSS",
+    "KGVY",
+    "Tgol",
+    "TÇ",
     "MS2,5AÜ",
 ];
 
@@ -46,10 +63,16 @@ fn parse_score(value: &str) -> Option<(i64, i64)> {
 
 fn parse_odd(value: &str) -> Option<f64> {
     let value = value.trim();
-    if value.is_empty() { return None; }
+    if value.is_empty() {
+        return None;
+    }
     let normalized = value.replace(',', ".");
     let odd = normalized.parse::<f64>().ok()?;
-    if odd.is_finite() && odd > 1.0 { Some(odd) } else { None }
+    if odd.is_finite() && odd > 1.0 {
+        Some(odd)
+    } else {
+        None
+    }
 }
 
 // Tgol is a source classification, not a betting-market price and not a
@@ -85,20 +108,32 @@ fn parse_date(value: &str) -> Option<String> {
 
 fn validate_headers(headers: &StringRecord) -> Result<Vec<MarketColumn>> {
     if headers.len() != 254 {
-        bail!("Beklenen 254 kolon, bulunan {}. İçe aktarma durduruldu.", headers.len());
+        bail!(
+            "Beklenen 254 kolon, bulunan {}. İçe aktarma durduruldu.",
+            headers.len()
+        );
     }
     for (index, expected) in META_HEADERS.iter().enumerate() {
         let actual = headers.get(index).unwrap_or_default();
         if actual.trim() != expected.trim() {
-            bail!("Kolon {} uyuşmuyor. Beklenen '{}', bulunan '{}'. İçe aktarma durduruldu.",
-                index + 1, expected, actual);
+            bail!(
+                "Kolon {} uyuşmuyor. Beklenen '{}', bulunan '{}'. İçe aktarma durduruldu.",
+                index + 1,
+                expected,
+                actual
+            );
         }
     }
 
     let mut markets = Vec::with_capacity(headers.len() - META_HEADERS.len());
     for (index, header) in headers.iter().enumerate().skip(META_HEADERS.len()) {
-        let (market, outcome) = header.split_once(" | ")
-            .with_context(|| format!("{} numaralı oran kolonu 'Market | Sonuç' biçiminde değil: '{}'", index + 1, header))?;
+        let (market, outcome) = header.split_once(" | ").with_context(|| {
+            format!(
+                "{} numaralı oran kolonu 'Market | Sonuç' biçiminde değil: '{}'",
+                index + 1,
+                header
+            )
+        })?;
         if market.trim().is_empty() || outcome.trim().is_empty() {
             bail!("{} numaralı oran kolonunun marketi veya sonucu boş.", index + 1);
         }
@@ -110,7 +145,13 @@ fn validate_headers(headers: &StringRecord) -> Result<Vec<MarketColumn>> {
     Ok(markets)
 }
 
-fn quarantine(tx: &Transaction<'_>, source_row: i64, field: &str, raw: &str, reason: &str) -> Result<()> {
+fn quarantine(
+    tx: &Transaction<'_>,
+    source_row: i64,
+    field: &str,
+    raw: &str,
+    reason: &str,
+) -> Result<()> {
     tx.execute(
         "INSERT INTO import_quarantine(source_row, field_name, raw_value, reason) VALUES (?1, ?2, ?3, ?4)",
         params![source_row, field, raw, reason],
@@ -134,7 +175,13 @@ fn import_record(
         Some(value) => value,
         None => {
             if !date_raw.is_empty() {
-                quarantine(tx, source_row, "Tarih", date_raw, "Tarih dd/MM/yyyy, yyyy-MM-dd veya dd.MM.yyyy biçiminde çözümlenemedi")?;
+                quarantine(
+                    tx,
+                    source_row,
+                    "Tarih",
+                    date_raw,
+                    "Tarih dd/MM/yyyy, yyyy-MM-dd veya dd.MM.yyyy biçiminde çözümlenemedi",
+                )?;
             }
             date_raw.to_owned()
         }
@@ -144,9 +191,11 @@ fn import_record(
     let second_score = get(6);
     let ft_score = get(7);
     let (ht_home, ht_away) = parse_score(ht_score)
-        .map(|(home, away)| (Some(home), Some(away))).unwrap_or((None, None));
+        .map(|(home, away)| (Some(home), Some(away)))
+        .unwrap_or((None, None));
     let (second_home, second_away) = parse_score(second_score)
-        .map(|(home, away)| (Some(home), Some(away))).unwrap_or((None, None));
+        .map(|(home, away)| (Some(home), Some(away)))
+        .unwrap_or((None, None));
     let (ft_home, ft_away) = parse_score(ft_score)
         .map(|(home, away)| (Some(home), Some(away))).unwrap_or((None, None));
 
@@ -156,11 +205,19 @@ fn import_record(
         }
     }
 
-    let goal_values: Vec<Option<i64>> = (8..14).map(|index| parse_optional_i64(get(index))).collect();
+    let goal_values: Vec<Option<i64>> = (8..14)
+        .map(|index| parse_optional_i64(get(index)))
+        .collect();
     for (offset, index) in (8..14).enumerate() {
         let raw = get(index);
         if !raw.is_empty() && goal_values[offset].is_none() {
-            quarantine(tx, source_row, META_HEADERS[index], raw, "Gol alanı tam sayıya çevrilemedi")?;
+            quarantine(
+                tx,
+                source_row,
+                META_HEADERS[index],
+                raw,
+                "Gol alanı tam sayıya çevrilemedi",
+            )?;
         }
     }
 
