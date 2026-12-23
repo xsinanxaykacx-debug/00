@@ -209,7 +209,13 @@ fn import_record(
         ("Ms Skor", ft_score),
     ] {
         if !raw.is_empty() && parse_score(raw).is_none() {
-            quarantine(tx, source_row, field, raw, "Skor ev-deplasman sayısal biçiminde değil")?;
+            quarantine(
+                tx,
+                source_row,
+                field,
+                raw,
+                "Skor ev-deplasman sayısal biçiminde değil",
+            )?;
         }
     }
 
