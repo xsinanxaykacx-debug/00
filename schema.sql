@@ -9,9 +9,12 @@ CREATE TABLE IF NOT EXISTS matches (
     home_team TEXT,
     away_team TEXT,
     ht_score_raw TEXT,
+    second_half_score_raw TEXT,
     ft_score_raw TEXT,
     ht_home_goals INTEGER,
     ht_away_goals INTEGER,
+    second_half_home_goals INTEGER,
+    second_half_away_goals INTEGER,
     ft_home_goals INTEGER,
     ft_away_goals INTEGER,
     first_half_result TEXT,
@@ -31,6 +34,14 @@ CREATE TABLE IF NOT EXISTS odds (
     FOREIGN KEY (match_id) REFERENCES matches(match_id) ON DELETE CASCADE
 ) WITHOUT ROWID;
 
+CREATE TABLE IF NOT EXISTS source_fields (
+    match_id INTEGER NOT NULL,
+    field_name TEXT NOT NULL,
+    raw_value TEXT NOT NULL,
+    PRIMARY KEY (match_id, field_name),
+    FOREIGN KEY (match_id) REFERENCES matches(match_id) ON DELETE CASCADE
+) WITHOUT ROWID;
+
 CREATE TABLE IF NOT EXISTS import_quarantine (
     quarantine_id INTEGER PRIMARY KEY,
     source_row INTEGER NOT NULL,
@@ -40,18 +51,20 @@ CREATE TABLE IF NOT EXISTS import_quarantine (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX IF NOT EXISTS idx_matches_date
-    ON matches(match_date);
+CREATE TABLE IF NOT EXISTS import_runs (
+    import_id INTEGER PRIMARY KEY,
+    source_file TEXT NOT NULL,
+    match_count INTEGER NOT NULL,
+    odds_count INTEGER NOT NULL,
+    source_field_count INTEGER NOT NULL,
+    imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
-CREATE INDEX IF NOT EXISTS idx_matches_league_date
-    ON matches(league, match_date);
-
-CREATE INDEX IF NOT EXISTS idx_matches_home_date
-    ON matches(home_team, match_date);
-
-CREATE INDEX IF NOT EXISTS idx_matches_away_date
-    ON matches(away_team, match_date);
-
+CREATE INDEX IF NOT EXISTS idx_matches_date ON matches(match_date);
+CREATE INDEX IF NOT EXISTS idx_matches_league_date ON matches(league, match_date);
+CREATE INDEX IF NOT EXISTS idx_matches_home_date ON matches(home_team, match_date);
+CREATE INDEX IF NOT EXISTS idx_matches_away_date ON matches(away_team, match_date);
 CREATE INDEX IF NOT EXISTS idx_odds_market_outcome_odd
-    ON odds(market, outcome, odd, match_id)
-    WHERE odd IS NOT NULL;
+    ON odds(market, outcome, odd, match_id) WHERE odd IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_source_fields_name_value
+    ON source_fields(field_name, raw_value);

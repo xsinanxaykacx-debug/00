@@ -1,5 +1,6 @@
 mod csv_inspect;
 mod database;
+mod importer;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};
@@ -26,6 +27,13 @@ enum Commands {
         #[arg(long, default_value = "data/exor.db")]
         db: PathBuf,
     },
+    /// 254 kolonlu DATA.csv dosyasını normalize SQLite tablolarına aktarır.
+    Import {
+        #[arg(long, default_value = "DATA.csv")]
+        csv: PathBuf,
+        #[arg(long, default_value = "data/exor.db")]
+        db: PathBuf,
+    },
 }
 
 fn main() -> Result<()> {
@@ -38,5 +46,6 @@ fn main() -> Result<()> {
             println!("SQLite şeması hazır: {}", db.display());
             Ok(())
         }
+        Commands::Import { csv, db } => importer::import_csv(&csv, &db),
     }
 }

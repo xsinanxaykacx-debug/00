@@ -1,0 +1,260 @@
+use anyhow::{bail, Context, Result};
+use csv::{ReaderBuilder, StringRecord};
+use rusqlite::{params, Connection, Transaction};
+use std::{fs::File, path::Path};
+
+const META_HEADERS: [&str; 21] = [
+    "Tarih", "Saat", "Lig", "Ev Sahibi", "Deplasman", "1y Skor", "2y Skor",
+    " Ms Skor", "1y EvGol", "1y DepGol", "2y EvGol", "2y DepGol",
+    "Ms EvGol", "Ms DepGol", "1YS", "2YS", "MSS", "KGVY", "Tgol", "TÇ",
+    "MS2,5AÜ",
+];
+
+#[derive(Debug, Clone)]
+struct MarketColumn {
+    market: String,
+    outcome: String,
+}
+
+fn normalize_result(value: &str) -> Option<&'static str> {
+    match value.trim() {
+        "1" => Some("1"),
+        "0" => Some("X"),
+        "2" => Some("2"),
+        _ => None,
+    }
+}
+
+fn parse_optional_i64(value: &str) -> Option<i64> {
+    let value = value.trim();
+    if value.is_empty() { None } else { value.parse::<i64>().ok() }
+}
+
+fn parse_score(value: &str) -> Option<(i64, i64)> {
+    let (home, away) = value.trim().split_once('-')?;
+    Some((home.trim().parse().ok()?, away.trim().parse().ok()?))
+}
+
+fn parse_odd(value: &str) -> Option<f64> {
+    let value = value.trim();
+    if value.is_empty() { return None; }
+    let normalized = value.replace(',', ".");
+    let odd = normalized.parse::<f64>().ok()?;
+    if odd.is_finite() && odd > 1.0 { Some(odd) } else { None }
+}
+
+fn validate_headers(headers: &StringRecord) -> Result<Vec<MarketColumn>> {
+    if headers.len() != 254 {
+        bail!("Beklenen 254 kolon, bulunan {}. İçe aktarma durduruldu.", headers.len());
+    }
+    for (index, expected) in META_HEADERS.iter().enumerate() {
+        let actual = headers.get(index).unwrap_or_default();
+        if actual.trim() != expected.trim() {
+            bail!("Kolon {} uyuşmuyor. Beklenen '{}', bulunan '{}'. İçe aktarma durduruldu.",
+                index + 1, expected, actual);
+        }
+    }
+
+    let mut markets = Vec::with_capacity(headers.len() - META_HEADERS.len());
+    for (index, header) in headers.iter().enumerate().skip(META_HEADERS.len()) {
+        let (market, outcome) = header.split_once(" | ")
+            .with_context(|| format!("{} numaralı oran kolonu 'Market | Sonuç' biçiminde değil: '{}'", index + 1, header))?;
+        if market.trim().is_empty() || outcome.trim().is_empty() {
+            bail!("{} numaralı oran kolonunun marketi veya sonucu boş.", index + 1);
+        }
+        markets.push(MarketColumn { market: market.trim().to_owned(), outcome: outcome.trim().to_owned() });
+    }
+    Ok(markets)
+}
+
+fn quarantine(tx: &Transaction<'_>, source_row: i64, field: &str, raw: &str, reason: &str) -> Result<()> {
+    tx.execute(
+        "INSERT INTO import_quarantine(source_row, field_name, raw_value, reason) VALUES (?1, ?2, ?3, ?4)",
+        params![source_row, field, raw, reason],
+    )?;
+    Ok(())
+}
+
+fn import_record(
+    tx: &Transaction<'_>,
+    record: &StringRecord,
+    markets: &[MarketColumn],
+    source_row: i64,
+    match_stmt: &mut rusqlite::Statement<'_>,
+    odds_stmt: &mut rusqlite::Statement<'_>,
+    source_stmt: &mut rusqlite::Statement<'_>,
+) -> Result<(u64, u64)> {
+    let get = |index: usize| record.get(index).unwrap_or("").trim();
+    let date_raw = get(0);
+    let date = match chrono::NaiveDate::parse_from_str(date_raw, "%d/%m/%Y") {
+        Ok(value) => value.format("%Y-%m-%d").to_string(),
+        Err(_) => {
+            quarantine(tx, source_row, "Tarih", date_raw, "Tarih dd/MM/yyyy biçiminde çözümlenemedi")?;
+            date_raw.to_owned()
+        }
+    };
+
+    let ht_score = get(5);
+    let second_score = get(6);
+    let ft_score = get(7);
+    let (ht_home, ht_away) = parse_score(ht_score).map(|(a,b)| (Some(a),Some(b))).unwrap_or((None,None));
+    let (ft_home, ft_away) = parse_score(ft_score).map(|(a,b)| (Some(a),Some(b))).unwrap_or((None,None));
+
+    for (field, raw) in [("1y Skor", ht_score), ("Ms Skor", ft_score)] {
+        if !raw.is_empty() && parse_score(raw).is_none() {
+            quarantine(tx, source_row, field, raw, "Skor ev-deplasman sayısal biçiminde değil")?;
+        }
+    }
+    let goal_values: Vec<Option<i64>> = (8..14).map(|i| parse_optional_i64(get(i))).collect();
+    for (offset, index) in (8..14).enumerate() {
+        let raw = get(index);
+        if !raw.is_empty() && goal_values[offset].is_none() {
+            quarantine(tx, source_row, META_HEADERS[index], raw, "Gol alanı tam sayıya çevrilemedi")?;
+        }
+    }
+
+    let first_result = normalize_result(get(14));
+    let second_result = normalize_result(get(15));
+    let full_result = normalize_result(get(16));
+    let btts = match get(17).to_uppercase().as_str() {
+        "VAR" => Some(1_i64),
+        "YOK" => Some(0_i64),
+        "" => None,
+        _ => {
+            quarantine(tx, source_row, "KGVY", get(17), "VAR/YOK dışında değer")?;
+            None
+        }
+    };
+    let total_goals = match (goal_values[4], goal_values[5]) {
+        (Some(home), Some(away)) => Some(home + away),
+        _ => match (ft_home, ft_away) {
+            (Some(home), Some(away)) => Some(home + away),
+            _ => None,
+        },
+    };
+
+    match_stmt.execute(params![
+        source_row, date, get(1), get(2), get(3), get(4),
+        ht_score, second_score, ft_score,
+        goal_values[0], goal_values[1], goal_values[2], goal_values[3],
+        ft_home, ft_away, first_result, second_result, full_result,
+        total_goals, btts
+    ])?;
+    let match_id = tx.last_insert_rowid();
+
+    let mut source_count = 0_u64;
+    for (index, field) in [(18, "Tgol"), (19, "TÇ"), (20, "MS2,5AÜ")] {
+        let raw = get(index);
+        if !raw.is_empty() {
+            source_stmt.execute(params![match_id, field, raw])?;
+            source_count += 1;
+        }
+    }
+
+    let mut odds_count = 0_u64;
+    for (offset, market) in markets.iter().enumerate() {
+        let raw = get(META_HEADERS.len() + offset);
+        if raw.is_empty() { continue; }
+        match parse_odd(raw) {
+            Some(odd) => {
+                odds_stmt.execute(params![match_id, market.market, market.outcome, odd])?;
+                odds_count += 1;
+            }
+            None => quarantine(tx, source_row, &format!("{} | {}", market.market, market.outcome),
+                raw, "Oran sayısal değil veya 1.00'dan büyük değil")?,
+        }
+    }
+    Ok((odds_count, source_count))
+}
+
+pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
+    let file = File::open(csv_path).with_context(|| format!("CSV açılamadı: {}", csv_path.display()))?;
+    let mut reader = ReaderBuilder::new().delimiter(b';').has_headers(true).flexible(false).from_reader(file);
+    let headers = reader.headers()?.clone();
+    let markets = validate_headers(&headers)?;
+
+    let mut connection = Connection::open(db_path)
+        .with_context(|| format!("SQLite açılamadı: {}", db_path.display()))?;
+    connection.busy_timeout(std::time::Duration::from_secs(30))?;
+    connection.execute_batch("PRAGMA foreign_keys=ON; PRAGMA synchronous=NORMAL;")?;
+
+    let existing: i64 = connection.query_row("SELECT COUNT(*) FROM matches", [], |row| row.get(0))
+        .context("matches tablosu yok. Önce 'init' komutunu çalıştırın.")?;
+    if existing > 0 {
+        bail!("Veritabanında zaten {existing} maç var. Yinelenen aktarımı önlemek için içe aktarma durduruldu. Yeniden içe aktarma için ayrı/boş DB kullanın.");
+    }
+
+    let tx = connection.transaction()?;
+    let mut match_stmt = tx.prepare(
+        "INSERT INTO matches(source_row,match_date,kickoff,league,home_team,away_team,
+         ht_score_raw,second_half_score_raw,ft_score_raw,ht_home_goals,ht_away_goals,
+         second_half_home_goals,second_half_away_goals,ft_home_goals,ft_away_goals,
+         first_half_result,second_half_result,full_time_result,total_goals,both_teams_scored)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20)"
+    )?;
+    let mut odds_stmt = tx.prepare(
+        "INSERT INTO odds(match_id,market,outcome,odd) VALUES (?1,?2,?3,?4)"
+    )?;
+    let mut source_stmt = tx.prepare(
+        "INSERT INTO source_fields(match_id,field_name,raw_value) VALUES (?1,?2,?3)"
+    )?;
+
+    let mut matches = 0_u64;
+    let mut odds = 0_u64;
+    let mut source_fields = 0_u64;
+    for (index, result) in reader.records().enumerate() {
+        let record = result.with_context(|| format!("CSV satır {} okunamadı", index + 2))?;
+        let (row_odds, row_source) = import_record(&tx, &record, &markets, (index + 2) as i64,
+            &mut match_stmt, &mut odds_stmt, &mut source_stmt)?;
+        matches += 1;
+        odds += row_odds;
+        source_fields += row_source;
+        if matches % 10_000 == 0 {
+            println!("Aktarılan maç: {matches} | oran: {odds}");
+        }
+    }
+
+    drop(source_stmt);
+    drop(odds_stmt);
+    drop(match_stmt);
+    tx.execute("INSERT INTO import_runs(source_file,match_count,odds_count,source_field_count) VALUES (?1,?2,?3,?4)",
+        params![csv_path.file_name().and_then(|v| v.to_str()).unwrap_or("DATA.csv"), matches, odds, source_fields])?;
+    tx.commit()?;
+
+    let quarantined: i64 = connection.query_row("SELECT COUNT(*) FROM import_quarantine", [], |row| row.get(0))?;
+    println!("İçe aktarma tamamlandı.");
+    println!("Maç: {matches}");
+    println!("Oran: {odds}");
+    println!("Ek kaynak alanı: {source_fields}");
+    println!("Karantina kaydı: {quarantined}");
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_comma_decimal_odds() {
+        assert_eq!(parse_odd("2,70"), Some(2.70));
+        assert_eq!(parse_odd("1.05"), Some(1.05));
+        assert_eq!(parse_odd(""), None);
+        assert_eq!(parse_odd("1,00"), None);
+        assert_eq!(parse_odd("VAR"), None);
+    }
+
+    #[test]
+    fn maps_result_codes() {
+        assert_eq!(normalize_result("1"), Some("1"));
+        assert_eq!(normalize_result("0"), Some("X"));
+        assert_eq!(normalize_result("2"), Some("2"));
+        assert_eq!(normalize_result("VAR"), None);
+    }
+
+    #[test]
+    fn parses_scores() {
+        assert_eq!(parse_score("1-2"), Some((1, 2)));
+        assert_eq!(parse_score(" 0-0 "), Some((0, 0)));
+        assert_eq!(parse_score("1.Şub"), None);
+    }
+}
