@@ -1,0 +1,1538 @@
+Dosya: .\DATA.csv
+Ayraç: noktalı virgül (;)
+Kolon sayısı: 254
+
+KOLON BAŞLIKLARI
+  1. Tarih
+  2. Saat
+  3. Lig
+  4. Ev Sahibi
+  5. Deplasman
+  6. 1y Skor
+  7. 2y Skor
+  8.  Ms Skor
+  9. 1y EvGol
+ 10. 1y DepGol
+ 11. 2y EvGol
+ 12. 2y DepGol
+ 13. Ms EvGol
+ 14. Ms DepGol
+ 15. 1YS
+ 16. 2YS
+ 17. MSS
+ 18. KGVY
+ 19. Tgol
+ 20. TÇ
+ 21. MS2,5AÜ
+ 22. Maç Sonucu | 1
+ 23. Maç Sonucu | X
+ 24. Maç Sonucu | 2
+ 25. Çifte Şans | 1-X
+ 26. Çifte Şans | 1-2
+ 27. Çifte Şans | X-2
+ 28. Handikaplı Maç Sonucu (0:2) | 1
+ 29. Handikaplı Maç Sonucu (0:2) | X
+ 30. Handikaplı Maç Sonucu (0:2) | 2
+ 31. Handikaplı Maç Sonucu (0:1) | 1
+ 32. Handikaplı Maç Sonucu (0:1) | X
+ 33. Handikaplı Maç Sonucu (0:1) | 2
+ 34. Handikaplı Maç Sonucu (1:0) | 1
+ 35. Handikaplı Maç Sonucu (1:0) | X
+ 36. Handikaplı Maç Sonucu (1:0) | 2
+ 37. Handikaplı Maç Sonucu (2:0) | 1
+ 38. Handikaplı Maç Sonucu (2:0) | X
+ 39. Handikaplı Maç Sonucu (2:0) | 2
+ 40. İlk Yarı/Maç Sonucu | 1/1
+ 41. İlk Yarı/Maç Sonucu | 1/X
+ 42. İlk Yarı/Maç Sonucu | 1/2
+ 43. İlk Yarı/Maç Sonucu | X/1
+ 44. İlk Yarı/Maç Sonucu | X/X
+ 45. İlk Yarı/Maç Sonucu | X/2
+ 46. İlk Yarı/Maç Sonucu | 2/1
+ 47. İlk Yarı/Maç Sonucu | 2/X
+ 48. İlk Yarı/Maç Sonucu | 2/2
+ 49. Maç Sonucu ve (1,5) Alt/Üst | 1 ve Alt
+ 50. Maç Sonucu ve (1,5) Alt/Üst | X ve Alt
+ 51. Maç Sonucu ve (1,5) Alt/Üst | 2 ve Alt
+ 52. Maç Sonucu ve (1,5) Alt/Üst | 1 ve Üst
+ 53. Maç Sonucu ve (1,5) Alt/Üst | X ve Üst
+ 54. Maç Sonucu ve (1,5) Alt/Üst | 2 ve Üst
+ 55. Maç Sonucu ve (2,5) Alt/Üst | 1 ve Alt
+ 56. Maç Sonucu ve (2,5) Alt/Üst | X ve Alt
+ 57. Maç Sonucu ve (2,5) Alt/Üst | 2 ve Alt
+ 58. Maç Sonucu ve (2,5) Alt/Üst | 1 ve Üst
+ 59. Maç Sonucu ve (2,5) Alt/Üst | X ve Üst
+ 60. Maç Sonucu ve (2,5) Alt/Üst | 2 ve Üst
+ 61. Maç Sonucu ve (3,5) Alt/Üst | 1 ve Alt
+ 62. Maç Sonucu ve (3,5) Alt/Üst | X ve Alt
+ 63. Maç Sonucu ve (3,5) Alt/Üst | 2 ve Alt
+ 64. Maç Sonucu ve (3,5) Alt/Üst | 1 ve Üst
+ 65. Maç Sonucu ve (3,5) Alt/Üst | X ve Üst
+ 66. Maç Sonucu ve (3,5) Alt/Üst | 2 ve Üst
+ 67. Maç Sonucu ve (4,5) Alt/Üst | 1 ve Alt
+ 68. Maç Sonucu ve (4,5) Alt/Üst | X ve Alt
+ 69. Maç Sonucu ve (4,5) Alt/Üst | 2 ve Alt
+ 70. Maç Sonucu ve (4,5) Alt/Üst | 1 ve Üst
+ 71. Maç Sonucu ve (4,5) Alt/Üst | X ve Üst
+ 72. Maç Sonucu ve (4,5) Alt/Üst | 2 ve Üst
+ 73. İlk Gol | 1
+ 74. İlk Gol | Olmaz
+ 75. İlk Gol | 2
+ 76. 0,5 Alt/Üst | Alt
+ 77. 0,5 Alt/Üst | Üst
+ 78. 1,5 Alt/Üst | Alt
+ 79. 1,5 Alt/Üst | Üst
+ 80. 2,5 Alt/Üst | Alt
+ 81. 2,5 Alt/Üst | Üst
+ 82. 3,5 Alt/Üst | Alt
+ 83. 3,5 Alt/Üst | Üst
+ 84. 4,5 Alt/Üst | Alt
+ 85. 4,5 Alt/Üst | Üst
+ 86. 5,5 Alt/Üst | Alt
+ 87. 5,5 Alt/Üst | Üst
+ 88. Karşılıklı Gol | Var
+ 89. Karşılıklı Gol | Yok
+ 90. Toplam Gol Aralığı | 0-1 Gol
+ 91. Toplam Gol Aralığı | 2-3 Gol
+ 92. Toplam Gol Aralığı | 4-5 Gol
+ 93. Toplam Gol Aralığı | 6+ Gol
+ 94. 1. Yarı Sonucu | 1
+ 95. 1. Yarı Sonucu | X
+ 96. 1. Yarı Sonucu | 2
+ 97. 1. Yarı Çifte Şans | 1-X
+ 98. 1. Yarı Çifte Şans | 1-2
+ 99. 1. Yarı Çifte Şans | X-2
+100. 2. Yarı Sonucu | 1
+101. 2. Yarı Sonucu | X
+102. 2. Yarı Sonucu | 2
+103. 1. Yarı 0,5 Alt/Üst | Alt
+104. 1. Yarı 0,5 Alt/Üst | Üst
+105. 1. Yarı 1,5 Alt/Üst | Alt
+106. 1. Yarı 1,5 Alt/Üst | Üst
+107. 1. Yarı 2,5 Alt/Üst | Alt
+108. 1. Yarı 2,5 Alt/Üst | Üst
+109. Evsahibi 1,5 Alt/Üst | Alt
+110. Evsahibi 1,5 Alt/Üst | Üst
+111. Tek/Çift | Tek
+112. Tek/Çift | Çift
+113. Maç Skoru | 1-0
+114. Maç Skoru | 2-0
+115. Maç Skoru | 2-1
+116. Maç Skoru | 3-0
+117. Maç Skoru | 3-1
+118. Maç Skoru | 3-2
+119. Maç Skoru | 4-0
+120. Maç Skoru | 4-1
+121. Maç Skoru | 4-2
+122. Maç Skoru | 5-0
+123. Maç Skoru | 5-1
+124. Maç Skoru | 6-0
+125. Maç Skoru | 0-0
+126. Maç Skoru | 1-1
+127. Maç Skoru | 2-2
+128. Maç Skoru | 3-3
+129. Maç Skoru | 0-1
+130. Maç Skoru | 0-2
+131. Maç Skoru | 1-2
+132. Maç Skoru | 0-3
+133. Maç Skoru | 1-3
+134. Maç Skoru | 2-3
+135. Maç Skoru | 0-4
+136. Maç Skoru | 1-4
+137. Maç Skoru | 2-4
+138. Maç Skoru | 0-5
+139. Maç Skoru | 1-5
+140. Maç Skoru | 0-6
+141. Maç Skoru | Diğer
+142. Gol Atacak Takımlar | Yalnız 1
+143. Gol Atacak Takımlar | Yalnız 2
+144. Gol Atacak Takımlar | Her İkisi
+145. Gol Atacak Takımlar | Hiçbiri
+146. Daha Çok Gol Olacak Yarı | 1.Y
+147. Daha Çok Gol Olacak Yarı | Eşit
+148. Daha Çok Gol Olacak Yarı | 2.Y
+149. Deplasman 1,5 Alt/Üst | Alt
+150. Deplasman 1,5 Alt/Üst | Üst
+151. Deplasman 2,5 Alt/Üst | Alt
+152. Deplasman 2,5 Alt/Üst | Üst
+153. Evsahibi 2,5 Alt/Üst | Alt
+154. Evsahibi 2,5 Alt/Üst | Üst
+155. Deplasman 0,5 Alt/Üst | Alt
+156. Deplasman 0,5 Alt/Üst | Üst
+157. 6,5 Alt/Üst | Alt
+158. 6,5 Alt/Üst | Üst
+159. Evsahibi Gol Yemez | Evet
+160. Evsahibi Gol Yemez | Hayır
+161. Deplasman Gol Yemez | Evet
+162. Deplasman Gol Yemez | Hayır
+163. (8,5) Korner Alt/Üst | Alt
+164. (8,5) Korner Alt/Üst | Üst
+165. (9,5) Korner Alt/Üst | Alt
+166. (9,5) Korner Alt/Üst | Üst
+167. (10,5) Korner Alt/Üst | Alt
+168. (10,5) Korner Alt/Üst | Üst
+169. 1.Yarı (4,5) Korner Alt/Üst | Alt
+170. 1.Yarı (4,5) Korner Alt/Üst | Üst
+171. 1.Yarı (5,5) Korner Alt/Üst | Alt
+172. 1.Yarı (5,5) Korner Alt/Üst | Üst
+173. En Çok Korner | 1
+174. En Çok Korner | X
+175. En Çok Korner | 2
+176. 1. Yarı En Çok Korner | 1
+177. 1. Yarı En Çok Korner | X
+178. 1. Yarı En Çok Korner | 2
+179. İlk Korner | 1
+180. İlk Korner | Olmaz
+181. İlk Korner | 2
+182. Toplam Korner Aralığı | 0-8
+183. Toplam Korner Aralığı | 9-11
+184. Toplam Korner Aralığı | 12+
+185. (2,5) Kart Alt/Üst | Alt
+186. (2,5) Kart Alt/Üst | Üst
+187. (3,5) Kart Alt/Üst | Alt
+188. (3,5) Kart Alt/Üst | Üst
+189. Kırmızı Kart | Var
+190. Kırmızı Kart | Yok
+191. (11,5) Korner Alt/Üst | Alt
+192. (11,5) Korner Alt/Üst | Üst
+193. (12,5) Korner Alt/Üst | Alt
+194. (12,5) Korner Alt/Üst | Üst
+195. 1.Yarı (6,5) Korner Alt/Üst | Alt
+196. 1.Yarı (6,5) Korner Alt/Üst | Üst
+197. (1,5) Kart Alt/Üst | Alt
+198. (1,5) Kart Alt/Üst | Üst
+199. (4,5) Kart Alt/Üst | Alt
+200. (4,5) Kart Alt/Üst | Üst
+201. (5,5) Kart Alt/Üst | Alt
+202. (5,5) Kart Alt/Üst | Üst
+203. (6,5) Kart Alt/Üst | Alt
+204. (6,5) Kart Alt/Üst | Üst
+205. (7,5) Kart Alt/Üst | Alt
+206. (7,5) Kart Alt/Üst | Üst
+207. Evsahibi 0,5 Alt/Üst | Alt
+208. Evsahibi 0,5 Alt/Üst | Üst
+209. Evsahibi 3,5 Alt/Üst | Alt
+210. Evsahibi 3,5 Alt/Üst | Üst
+211. 1. Yarı Korner Aralığı | 0-4
+212. 1. Yarı Korner Aralığı | 5-6
+213. 1. Yarı Korner Aralığı | 7+
+214. Deplasman 3,5 Alt/Üst | Alt
+215. Deplasman 3,5 Alt/Üst | Üst
+216. 1.Yarı (3,5) Korner Alt/Üst | Alt
+217. 1.Yarı (3,5) Korner Alt/Üst | Üst
+218. (8,5) Kart Alt/Üst | Alt
+219. (8,5) Kart Alt/Üst | Üst
+220. Handikaplı Maç Sonucu (0:3) | 1
+221. Handikaplı Maç Sonucu (0:3) | X
+222. Handikaplı Maç Sonucu (0:3) | 2
+223. Evsahibi 4,5 Alt/Üst | Alt
+224. Evsahibi 4,5 Alt/Üst | Üst
+225. Handikaplı Maç Sonucu (3:0) | 1
+226. Handikaplı Maç Sonucu (3:0) | X
+227. Handikaplı Maç Sonucu (3:0) | 2
+228. Deplasman 4,5 Alt/Üst | Üst
+229. Handikaplı Maç Sonucu (0:4) | 1
+230. Handikaplı Maç Sonucu (0:4) | X
+231. Handikaplı Maç Sonucu (0:4) | 2
+232. Handikaplı Maç Sonucu (0:5) | 1
+233. Handikaplı Maç Sonucu (0:5) | X
+234. Handikaplı Maç Sonucu (0:5) | 2
+235. Handikaplı Maç Sonucu (4:0) | 1
+236. Handikaplı Maç Sonucu (4:0) | X
+237. Handikaplı Maç Sonucu (4:0) | 2
+238. 7,5 Alt/Üst | Alt
+239. 7,5 Alt/Üst | Üst
+240. 1. Yarı Alt/Üst (3,5) | Alt
+241. 1. Yarı Alt/Üst (3,5) | Üst
+242. Evsahibi Gol Yemeden Kazanır | Evet
+243. Evsahibi Gol Yemeden Kazanır | Hayır
+244. Deplasman Gol Yemeden Kazanır | Evet
+245. Deplasman Gol Yemeden Kazanır | Hayır
+246. (9,5) Kart Alt/Üst | Alt
+247. (9,5) Kart Alt/Üst | Üst
+248. 1. Yarı Toplam Gol Sayısı | 0 Gol
+249. 1. Yarı Toplam Gol Sayısı | 1 Gol
+250. 1. Yarı Toplam Gol Sayısı | 2+ Gol
+251. 8,5 Alt/Üst | Alt
+252. 8,5 Alt/Üst | Üst
+253. (7,5) Korner Alt/Üst | Alt
+254. (7,5) Korner Alt/Üst | Üst
+
+İLK 5 KAYIT
+--- Satır ---
+Tarih: 01/09/2019
+Saat: 19:15
+Lig: Türkiye Süper Lig
+Ev Sahibi: Gençlerbirliği
+Deplasman: Başakşehir FK
+1y Skor: 1-0
+2y Skor: 0-2
+ Ms Skor: 1-2
+1y EvGol: 1
+1y DepGol: 0
+2y EvGol: 0
+2y DepGol: 2
+Ms EvGol: 1
+Ms DepGol: 2
+1YS: 1
+2YS: 2
+MSS: 2
+KGVY: VAR
+Tgol: 23
+TÇ: TEK
+MS2,5AÜ: ÜST
+Maç Sonucu | 1: 2,70
+Maç Sonucu | X: 2,95
+Maç Sonucu | 2: 2,05
+Çifte Şans | 1-X: 1,35
+Çifte Şans | 1-2: 1,20
+Çifte Şans | X-2: 1,22
+Handikaplı Maç Sonucu (0:2) | 1: 9,75
+Handikaplı Maç Sonucu (0:2) | X: 5,00
+Handikaplı Maç Sonucu (0:2) | 2: 1,05
+Handikaplı Maç Sonucu (0:1) | 1: 5,10
+Handikaplı Maç Sonucu (0:1) | X: 3,80
+Handikaplı Maç Sonucu (0:1) | 2: 1,22
+Handikaplı Maç Sonucu (1:0) | 1: 1,35
+Handikaplı Maç Sonucu (1:0) | X: 3,45
+Handikaplı Maç Sonucu (1:0) | 2: 3,55
+Handikaplı Maç Sonucu (2:0) | 1: 1,12
+Handikaplı Maç Sonucu (2:0) | X: 4,60
+Handikaplı Maç Sonucu (2:0) | 2: 6,75
+İlk Yarı/Maç Sonucu | 1/1: 4,30
+İlk Yarı/Maç Sonucu | 1/X: 11,00
+İlk Yarı/Maç Sonucu | 1/2: 20,00
+İlk Yarı/Maç Sonucu | X/1: 5,50
+İlk Yarı/Maç Sonucu | X/X: 4,25
+İlk Yarı/Maç Sonucu | X/2: 4,30
+İlk Yarı/Maç Sonucu | 2/1: 23,00
+İlk Yarı/Maç Sonucu | 2/X: 10,00
+İlk Yarı/Maç Sonucu | 2/2: 3,00
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Alt: 7,25
+Maç Sonucu ve (1,5) Alt/Üst | X ve Alt: 5,10
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Alt: 6,25
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Üst: 3,60
+Maç Sonucu ve (1,5) Alt/Üst | X ve Üst: 3,85
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Üst: 2,55
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Alt: 6,25
+Maç Sonucu ve (2,5) Alt/Üst | X ve Alt: 3,90
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Alt: 4,80
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Üst: 4,50
+Maç Sonucu ve (2,5) Alt/Üst | X ve Üst: 10,00
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Üst: 3,25
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Alt: 3,70
+Maç Sonucu ve (3,5) Alt/Üst | X ve Alt: 3,90
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Alt: 2,85
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Üst: 9,25
+Maç Sonucu ve (3,5) Alt/Üst | X ve Üst: 10,00
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Üst: 6,00
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Alt: 3,15
+Maç Sonucu ve (4,5) Alt/Üst | X ve Alt: 3,00
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Alt: 2,40
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Üst: 15,00
+Maç Sonucu ve (4,5) Alt/Üst | X ve Üst: 55,00
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Üst: 10,00
+İlk Gol | 1: 1,90
+İlk Gol | Olmaz: 5,10
+İlk Gol | 2: 1,65
+0,5 Alt/Üst | Alt: 5,10
+0,5 Alt/Üst | Üst:
+1,5 Alt/Üst | Alt: 2,95
+1,5 Alt/Üst | Üst: 1,22
+2,5 Alt/Üst | Alt: 1,70
+2,5 Alt/Üst | Üst: 1,70
+3,5 Alt/Üst | Alt: 1,28
+3,5 Alt/Üst | Üst: 2,65
+4,5 Alt/Üst | Alt: 1,08
+4,5 Alt/Üst | Üst: 4,10
+5,5 Alt/Üst | Alt:
+5,5 Alt/Üst | Üst: 5,40
+Karşılıklı Gol | Var: 1,55
+Karşılıklı Gol | Yok: 1,85
+Toplam Gol Aralığı | 0-1 Gol: 2,95
+Toplam Gol Aralığı | 2-3 Gol: 1,75
+Toplam Gol Aralığı | 4-5 Gol: 3,20
+Toplam Gol Aralığı | 6+ Gol: 5,40
+1. Yarı Sonucu | 1: 3,10
+1. Yarı Sonucu | X: 1,90
+1. Yarı Sonucu | 2: 2,50
+1. Yarı Çifte Şans | 1-X: 1,18
+1. Yarı Çifte Şans | 1-2: 1,30
+1. Yarı Çifte Şans | X-2: 1,12
+2. Yarı Sonucu | 1: 2,80
+2. Yarı Sonucu | X: 2,20
+2. Yarı Sonucu | 2: 2,25
+1. Yarı 0,5 Alt/Üst | Alt: 2,45
+1. Yarı 0,5 Alt/Üst | Üst: 1,30
+1. Yarı 1,5 Alt/Üst | Alt: 1,35
+1. Yarı 1,5 Alt/Üst | Üst: 2,35
+1. Yarı 2,5 Alt/Üst | Alt: 1,06
+1. Yarı 2,5 Alt/Üst | Üst: 4,40
+Evsahibi 1,5 Alt/Üst | Alt: 1,35
+Evsahibi 1,5 Alt/Üst | Üst: 2,30
+Tek/Çift | Tek: 1,70
+Tek/Çift | Çift: 1,60
+Maç Skoru | 1-0: 7,25
+Maç Skoru | 2-0: 12,00
+Maç Skoru | 2-1: 8,00
+Maç Skoru | 3-0: 28,00
+Maç Skoru | 3-1: 18,00
+Maç Skoru | 3-2: 25,00
+Maç Skoru | 4-0: 75,00
+Maç Skoru | 4-1: 60,00
+Maç Skoru | 4-2: 75,00
+Maç Skoru | 5-0: 75,00
+Maç Skoru | 5-1: 75,00
+Maç Skoru | 6-0: 75,00
+Maç Skoru | 0-0: 5,10
+Maç Skoru | 1-1: 4,60
+Maç Skoru | 2-2: 9,50
+Maç Skoru | 3-3: 45,00
+Maç Skoru | 0-1: 6,25
+Maç Skoru | 0-2: 8,00
+Maç Skoru | 1-2: 6,75
+Maç Skoru | 0-3: 15,00
+Maç Skoru | 1-3: 13,00
+Maç Skoru | 2-3: 22,00
+Maç Skoru | 0-4: 40,00
+Maç Skoru | 1-4: 35,00
+Maç Skoru | 2-4: 55,00
+Maç Skoru | 0-5: 75,00
+Maç Skoru | 1-5: 75,00
+Maç Skoru | 0-6: 75,00
+Maç Skoru | Diğer: 28,00
+Gol Atacak Takımlar | Yalnız 1: 3,60
+Gol Atacak Takımlar | Yalnız 2: 3,00
+Gol Atacak Takımlar | Her İkisi: 1,55
+Gol Atacak Takımlar | Hiçbiri: 5,10
+Daha Çok Gol Olacak Yarı | 1.Y: 2,70
+Daha Çok Gol Olacak Yarı | Eşit: 2,95
+Daha Çok Gol Olacak Yarı | 2.Y: 1,85
+Deplasman 1,5 Alt/Üst | Alt: 1,55
+Deplasman 1,5 Alt/Üst | Üst: 1,95
+Deplasman 2,5 Alt/Üst | Alt:
+Deplasman 2,5 Alt/Üst | Üst:
+Evsahibi 2,5 Alt/Üst | Alt:
+Evsahibi 2,5 Alt/Üst | Üst:
+Deplasman 0,5 Alt/Üst | Alt:
+Deplasman 0,5 Alt/Üst | Üst:
+6,5 Alt/Üst | Alt:
+6,5 Alt/Üst | Üst:
+Evsahibi Gol Yemez | Evet: 3,10
+Evsahibi Gol Yemez | Hayır: 1,18
+Deplasman Gol Yemez | Evet: 2,60
+Deplasman Gol Yemez | Hayır: 1,28
+(8,5) Korner Alt/Üst | Alt:
+(8,5) Korner Alt/Üst | Üst:
+(9,5) Korner Alt/Üst | Alt:
+(9,5) Korner Alt/Üst | Üst:
+(10,5) Korner Alt/Üst | Alt:
+(10,5) Korner Alt/Üst | Üst:
+1.Yarı (4,5) Korner Alt/Üst | Alt:
+1.Yarı (4,5) Korner Alt/Üst | Üst:
+1.Yarı (5,5) Korner Alt/Üst | Alt:
+1.Yarı (5,5) Korner Alt/Üst | Üst:
+En Çok Korner | 1:
+En Çok Korner | X:
+En Çok Korner | 2:
+1. Yarı En Çok Korner | 1:
+1. Yarı En Çok Korner | X:
+1. Yarı En Çok Korner | 2:
+İlk Korner | 1:
+İlk Korner | Olmaz:
+İlk Korner | 2:
+Toplam Korner Aralığı | 0-8:
+Toplam Korner Aralığı | 9-11:
+Toplam Korner Aralığı | 12+:
+(2,5) Kart Alt/Üst | Alt:
+(2,5) Kart Alt/Üst | Üst:
+(3,5) Kart Alt/Üst | Alt:
+(3,5) Kart Alt/Üst | Üst:
+Kırmızı Kart | Var:
+Kırmızı Kart | Yok:
+(11,5) Korner Alt/Üst | Alt:
+(11,5) Korner Alt/Üst | Üst:
+(12,5) Korner Alt/Üst | Alt:
+(12,5) Korner Alt/Üst | Üst:
+1.Yarı (6,5) Korner Alt/Üst | Alt:
+1.Yarı (6,5) Korner Alt/Üst | Üst:
+(1,5) Kart Alt/Üst | Alt:
+(1,5) Kart Alt/Üst | Üst:
+(4,5) Kart Alt/Üst | Alt:
+(4,5) Kart Alt/Üst | Üst:
+(5,5) Kart Alt/Üst | Alt:
+(5,5) Kart Alt/Üst | Üst:
+(6,5) Kart Alt/Üst | Alt:
+(6,5) Kart Alt/Üst | Üst:
+(7,5) Kart Alt/Üst | Alt:
+(7,5) Kart Alt/Üst | Üst:
+Evsahibi 0,5 Alt/Üst | Alt:
+Evsahibi 0,5 Alt/Üst | Üst:
+Evsahibi 3,5 Alt/Üst | Alt:
+Evsahibi 3,5 Alt/Üst | Üst:
+1. Yarı Korner Aralığı | 0-4:
+1. Yarı Korner Aralığı | 5-6:
+1. Yarı Korner Aralığı | 7+:
+Deplasman 3,5 Alt/Üst | Alt:
+Deplasman 3,5 Alt/Üst | Üst:
+1.Yarı (3,5) Korner Alt/Üst | Alt:
+1.Yarı (3,5) Korner Alt/Üst | Üst:
+(8,5) Kart Alt/Üst | Alt:
+(8,5) Kart Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:3) | 1:
+Handikaplı Maç Sonucu (0:3) | X:
+Handikaplı Maç Sonucu (0:3) | 2:
+Evsahibi 4,5 Alt/Üst | Alt:
+Evsahibi 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (3:0) | 1:
+Handikaplı Maç Sonucu (3:0) | X:
+Handikaplı Maç Sonucu (3:0) | 2:
+Deplasman 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:4) | 1:
+Handikaplı Maç Sonucu (0:4) | X:
+Handikaplı Maç Sonucu (0:4) | 2:
+Handikaplı Maç Sonucu (0:5) | 1:
+Handikaplı Maç Sonucu (0:5) | X:
+Handikaplı Maç Sonucu (0:5) | 2:
+Handikaplı Maç Sonucu (4:0) | 1:
+Handikaplı Maç Sonucu (4:0) | X:
+Handikaplı Maç Sonucu (4:0) | 2:
+7,5 Alt/Üst | Alt:
+7,5 Alt/Üst | Üst:
+1. Yarı Alt/Üst (3,5) | Alt:
+1. Yarı Alt/Üst (3,5) | Üst:
+Evsahibi Gol Yemeden Kazanır | Evet: 3,60
+Evsahibi Gol Yemeden Kazanır | Hayır: 1,08
+Deplasman Gol Yemeden Kazanır | Evet: 3,00
+Deplasman Gol Yemeden Kazanır | Hayır: 1,15
+(9,5) Kart Alt/Üst | Alt:
+(9,5) Kart Alt/Üst | Üst:
+1. Yarı Toplam Gol Sayısı | 0 Gol:
+1. Yarı Toplam Gol Sayısı | 1 Gol:
+1. Yarı Toplam Gol Sayısı | 2+ Gol:
+8,5 Alt/Üst | Alt:
+8,5 Alt/Üst | Üst:
+(7,5) Korner Alt/Üst | Alt:
+(7,5) Korner Alt/Üst | Üst:
+--- Satır ---
+Tarih: 01/09/2019
+Saat: 03:00
+Lig: Meksika Ascenso MX Apertura
+Ev Sahibi: Atletico Zacatepec
+Deplasman: Atlante
+1y Skor: 1-1
+2y Skor: 0-0
+ Ms Skor: 1-1
+1y EvGol: 1
+1y DepGol: 1
+2y EvGol: 0
+2y DepGol: 0
+Ms EvGol: 1
+Ms DepGol: 1
+1YS: 0
+2YS: 0
+MSS: 0
+KGVY: VAR
+Tgol: 23
+TÇ: ÇİFT
+MS2,5AÜ: ALT
+Maç Sonucu | 1: 2,00
+Maç Sonucu | X: 2,95
+Maç Sonucu | 2: 2,80
+Çifte Şans | 1-X: 1,20
+Çifte Şans | 1-2: 1,20
+Çifte Şans | X-2: 1,35
+Handikaplı Maç Sonucu (0:2) | 1: 6,50
+Handikaplı Maç Sonucu (0:2) | X: 4,50
+Handikaplı Maç Sonucu (0:2) | 2: 1,15
+Handikaplı Maç Sonucu (0:1) | 1: 3,40
+Handikaplı Maç Sonucu (0:1) | X: 3,40
+Handikaplı Maç Sonucu (0:1) | 2: 1,35
+Handikaplı Maç Sonucu (1:0) | 1: 1,20
+Handikaplı Maç Sonucu (1:0) | X: 3,90
+Handikaplı Maç Sonucu (1:0) | 2: 5,25
+Handikaplı Maç Sonucu (2:0) | 1: 1,05
+Handikaplı Maç Sonucu (2:0) | X: 5,00
+Handikaplı Maç Sonucu (2:0) | 2: 10,00
+İlk Yarı/Maç Sonucu | 1/1: 2,90
+İlk Yarı/Maç Sonucu | 1/X: 10,00
+İlk Yarı/Maç Sonucu | 1/2: 22,00
+İlk Yarı/Maç Sonucu | X/1: 4,25
+İlk Yarı/Maç Sonucu | X/X: 4,25
+İlk Yarı/Maç Sonucu | X/2: 5,75
+İlk Yarı/Maç Sonucu | 2/1: 20,00
+İlk Yarı/Maç Sonucu | 2/X: 10,00
+İlk Yarı/Maç Sonucu | 2/2: 4,40
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Üst:
+İlk Gol | 1: 1,60
+İlk Gol | Olmaz: 5,25
+İlk Gol | 2: 1,90
+0,5 Alt/Üst | Alt: 5,25
+0,5 Alt/Üst | Üst: 1,02
+1,5 Alt/Üst | Alt: 2,95
+1,5 Alt/Üst | Üst: 1,20
+2,5 Alt/Üst | Alt: 1,75
+2,5 Alt/Üst | Üst: 1,70
+3,5 Alt/Üst | Alt: 1,30
+3,5 Alt/Üst | Üst: 2,60
+4,5 Alt/Üst | Alt: 1,08
+4,5 Alt/Üst | Üst: 4,00
+5,5 Alt/Üst | Alt: 1,02
+5,5 Alt/Üst | Üst: 5,25
+Karşılıklı Gol | Var: 1,55
+Karşılıklı Gol | Yok: 1,90
+Toplam Gol Aralığı | 0-1 Gol: 2,95
+Toplam Gol Aralığı | 2-3 Gol: 1,75
+Toplam Gol Aralığı | 4-5 Gol: 3,20
+Toplam Gol Aralığı | 6+ Gol: 5,25
+1. Yarı Sonucu | 1: 2,45
+1. Yarı Sonucu | X: 1,90
+1. Yarı Sonucu | 2: 3,20
+1. Yarı Çifte Şans | 1-X: 1,12
+1. Yarı Çifte Şans | 1-2: 1,30
+1. Yarı Çifte Şans | X-2: 1,20
+2. Yarı Sonucu | 1: 2,20
+2. Yarı Sonucu | X: 2,25
+2. Yarı Sonucu | 2: 2,85
+1. Yarı 0,5 Alt/Üst | Alt: 2,50
+1. Yarı 0,5 Alt/Üst | Üst: 1,30
+1. Yarı 1,5 Alt/Üst | Alt: 1,35
+1. Yarı 1,5 Alt/Üst | Üst: 2,35
+1. Yarı 2,5 Alt/Üst | Alt: 1,08
+1. Yarı 2,5 Alt/Üst | Üst: 4,25
+Evsahibi 1,5 Alt/Üst | Alt:
+Evsahibi 1,5 Alt/Üst | Üst:
+Tek/Çift | Tek: 1,70
+Tek/Çift | Çift: 1,60
+Maç Skoru | 1-0:
+Maç Skoru | 2-0:
+Maç Skoru | 2-1:
+Maç Skoru | 3-0:
+Maç Skoru | 3-1:
+Maç Skoru | 3-2:
+Maç Skoru | 4-0:
+Maç Skoru | 4-1:
+Maç Skoru | 4-2:
+Maç Skoru | 5-0:
+Maç Skoru | 5-1:
+Maç Skoru | 6-0:
+Maç Skoru | 0-0:
+Maç Skoru | 1-1:
+Maç Skoru | 2-2:
+Maç Skoru | 3-3:
+Maç Skoru | 0-1:
+Maç Skoru | 0-2:
+Maç Skoru | 1-2:
+Maç Skoru | 0-3:
+Maç Skoru | 1-3:
+Maç Skoru | 2-3:
+Maç Skoru | 0-4:
+Maç Skoru | 1-4:
+Maç Skoru | 2-4:
+Maç Skoru | 0-5:
+Maç Skoru | 1-5:
+Maç Skoru | 0-6:
+Maç Skoru | Diğer:
+Gol Atacak Takımlar | Yalnız 1:
+Gol Atacak Takımlar | Yalnız 2:
+Gol Atacak Takımlar | Her İkisi:
+Gol Atacak Takımlar | Hiçbiri:
+Daha Çok Gol Olacak Yarı | 1.Y: 2,70
+Daha Çok Gol Olacak Yarı | Eşit: 3,00
+Daha Çok Gol Olacak Yarı | 2.Y: 1,85
+Deplasman 1,5 Alt/Üst | Alt:
+Deplasman 1,5 Alt/Üst | Üst:
+Deplasman 2,5 Alt/Üst | Alt:
+Deplasman 2,5 Alt/Üst | Üst:
+Evsahibi 2,5 Alt/Üst | Alt:
+Evsahibi 2,5 Alt/Üst | Üst:
+Deplasman 0,5 Alt/Üst | Alt:
+Deplasman 0,5 Alt/Üst | Üst:
+6,5 Alt/Üst | Alt:
+6,5 Alt/Üst | Üst:
+Evsahibi Gol Yemez | Evet:
+Evsahibi Gol Yemez | Hayır:
+Deplasman Gol Yemez | Evet:
+Deplasman Gol Yemez | Hayır:
+(8,5) Korner Alt/Üst | Alt:
+(8,5) Korner Alt/Üst | Üst:
+(9,5) Korner Alt/Üst | Alt:
+(9,5) Korner Alt/Üst | Üst:
+(10,5) Korner Alt/Üst | Alt:
+(10,5) Korner Alt/Üst | Üst:
+1.Yarı (4,5) Korner Alt/Üst | Alt:
+1.Yarı (4,5) Korner Alt/Üst | Üst:
+1.Yarı (5,5) Korner Alt/Üst | Alt:
+1.Yarı (5,5) Korner Alt/Üst | Üst:
+En Çok Korner | 1:
+En Çok Korner | X:
+En Çok Korner | 2:
+1. Yarı En Çok Korner | 1:
+1. Yarı En Çok Korner | X:
+1. Yarı En Çok Korner | 2:
+İlk Korner | 1:
+İlk Korner | Olmaz:
+İlk Korner | 2:
+Toplam Korner Aralığı | 0-8:
+Toplam Korner Aralığı | 9-11:
+Toplam Korner Aralığı | 12+:
+(2,5) Kart Alt/Üst | Alt:
+(2,5) Kart Alt/Üst | Üst:
+(3,5) Kart Alt/Üst | Alt:
+(3,5) Kart Alt/Üst | Üst:
+Kırmızı Kart | Var:
+Kırmızı Kart | Yok:
+(11,5) Korner Alt/Üst | Alt:
+(11,5) Korner Alt/Üst | Üst:
+(12,5) Korner Alt/Üst | Alt:
+(12,5) Korner Alt/Üst | Üst:
+1.Yarı (6,5) Korner Alt/Üst | Alt:
+1.Yarı (6,5) Korner Alt/Üst | Üst:
+(1,5) Kart Alt/Üst | Alt:
+(1,5) Kart Alt/Üst | Üst:
+(4,5) Kart Alt/Üst | Alt:
+(4,5) Kart Alt/Üst | Üst:
+(5,5) Kart Alt/Üst | Alt:
+(5,5) Kart Alt/Üst | Üst:
+(6,5) Kart Alt/Üst | Alt:
+(6,5) Kart Alt/Üst | Üst:
+(7,5) Kart Alt/Üst | Alt:
+(7,5) Kart Alt/Üst | Üst:
+Evsahibi 0,5 Alt/Üst | Alt:
+Evsahibi 0,5 Alt/Üst | Üst:
+Evsahibi 3,5 Alt/Üst | Alt:
+Evsahibi 3,5 Alt/Üst | Üst:
+1. Yarı Korner Aralığı | 0-4:
+1. Yarı Korner Aralığı | 5-6:
+1. Yarı Korner Aralığı | 7+:
+Deplasman 3,5 Alt/Üst | Alt:
+Deplasman 3,5 Alt/Üst | Üst:
+1.Yarı (3,5) Korner Alt/Üst | Alt:
+1.Yarı (3,5) Korner Alt/Üst | Üst:
+(8,5) Kart Alt/Üst | Alt:
+(8,5) Kart Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:3) | 1:
+Handikaplı Maç Sonucu (0:3) | X:
+Handikaplı Maç Sonucu (0:3) | 2:
+Evsahibi 4,5 Alt/Üst | Alt:
+Evsahibi 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (3:0) | 1:
+Handikaplı Maç Sonucu (3:0) | X:
+Handikaplı Maç Sonucu (3:0) | 2:
+Deplasman 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:4) | 1:
+Handikaplı Maç Sonucu (0:4) | X:
+Handikaplı Maç Sonucu (0:4) | 2:
+Handikaplı Maç Sonucu (0:5) | 1:
+Handikaplı Maç Sonucu (0:5) | X:
+Handikaplı Maç Sonucu (0:5) | 2:
+Handikaplı Maç Sonucu (4:0) | 1:
+Handikaplı Maç Sonucu (4:0) | X:
+Handikaplı Maç Sonucu (4:0) | 2:
+7,5 Alt/Üst | Alt:
+7,5 Alt/Üst | Üst:
+1. Yarı Alt/Üst (3,5) | Alt:
+1. Yarı Alt/Üst (3,5) | Üst:
+Evsahibi Gol Yemeden Kazanır | Evet:
+Evsahibi Gol Yemeden Kazanır | Hayır:
+Deplasman Gol Yemeden Kazanır | Evet:
+Deplasman Gol Yemeden Kazanır | Hayır:
+(9,5) Kart Alt/Üst | Alt:
+(9,5) Kart Alt/Üst | Üst:
+1. Yarı Toplam Gol Sayısı | 0 Gol:
+1. Yarı Toplam Gol Sayısı | 1 Gol:
+1. Yarı Toplam Gol Sayısı | 2+ Gol:
+8,5 Alt/Üst | Alt:
+8,5 Alt/Üst | Üst:
+(7,5) Korner Alt/Üst | Alt:
+(7,5) Korner Alt/Üst | Üst:
+--- Satır ---
+Tarih: 01/09/2019
+Saat: 02:00
+Lig: Meksika Ascenso MX Apertura
+Ev Sahibi: Loros Universidad
+Deplasman: Cimarrones de Sonora
+1y Skor: 1-0
+2y Skor: 0-1
+ Ms Skor: 1-1
+1y EvGol: 1
+1y DepGol: 0
+2y EvGol: 0
+2y DepGol: 1
+Ms EvGol: 1
+Ms DepGol: 1
+1YS: 1
+2YS: 2
+MSS: 0
+KGVY: VAR
+Tgol: 23
+TÇ: ÇİFT
+MS2,5AÜ: ALT
+Maç Sonucu | 1: 2,40
+Maç Sonucu | X: 2,75
+Maç Sonucu | 2: 2,40
+Çifte Şans | 1-X: 1,25
+Çifte Şans | 1-2: 1,20
+Çifte Şans | X-2: 1,25
+Handikaplı Maç Sonucu (0:2) | 1: 9,00
+Handikaplı Maç Sonucu (0:2) | X: 4,75
+Handikaplı Maç Sonucu (0:2) | 2: 1,08
+Handikaplı Maç Sonucu (0:1) | 1: 4,50
+Handikaplı Maç Sonucu (0:1) | X: 3,50
+Handikaplı Maç Sonucu (0:1) | 2: 1,25
+Handikaplı Maç Sonucu (1:0) | 1: 1,25
+Handikaplı Maç Sonucu (1:0) | X: 3,50
+Handikaplı Maç Sonucu (1:0) | 2: 4,50
+Handikaplı Maç Sonucu (2:0) | 1: 1,08
+Handikaplı Maç Sonucu (2:0) | X: 4,75
+Handikaplı Maç Sonucu (2:0) | 2: 9,00
+İlk Yarı/Maç Sonucu | 1/1: 3,75
+İlk Yarı/Maç Sonucu | 1/X: 10,00
+İlk Yarı/Maç Sonucu | 1/2: 22,00
+İlk Yarı/Maç Sonucu | X/1: 4,75
+İlk Yarı/Maç Sonucu | X/X: 3,90
+İlk Yarı/Maç Sonucu | X/2: 4,75
+İlk Yarı/Maç Sonucu | 2/1: 22,00
+İlk Yarı/Maç Sonucu | 2/X: 10,00
+İlk Yarı/Maç Sonucu | 2/2: 3,75
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Üst:
+İlk Gol | 1: 1,80
+İlk Gol | Olmaz: 4,75
+İlk Gol | 2: 1,80
+0,5 Alt/Üst | Alt: 4,75
+0,5 Alt/Üst | Üst: 1,05
+1,5 Alt/Üst | Alt: 2,55
+1,5 Alt/Üst | Üst: 1,30
+2,5 Alt/Üst | Alt: 1,55
+2,5 Alt/Üst | Üst: 1,90
+3,5 Alt/Üst | Alt: 1,20
+3,5 Alt/Üst | Üst: 3,00
+4,5 Alt/Üst | Alt: 1,05
+4,5 Alt/Üst | Üst: 4,60
+5,5 Alt/Üst | Alt:
+5,5 Alt/Üst | Üst: 5,50
+Karşılıklı Gol | Var: 1,70
+Karşılıklı Gol | Yok: 1,75
+Toplam Gol Aralığı | 0-1 Gol: 2,55
+Toplam Gol Aralığı | 2-3 Gol: 1,75
+Toplam Gol Aralığı | 4-5 Gol: 3,75
+Toplam Gol Aralığı | 6+ Gol: 5,50
+1. Yarı Sonucu | 1: 2,85
+1. Yarı Sonucu | X: 1,80
+1. Yarı Sonucu | 2: 2,85
+1. Yarı Çifte Şans | 1-X: 1,15
+1. Yarı Çifte Şans | 1-2: 1,35
+1. Yarı Çifte Şans | X-2: 1,15
+2. Yarı Sonucu | 1: 2,60
+2. Yarı Sonucu | X: 2,10
+2. Yarı Sonucu | 2: 2,60
+1. Yarı 0,5 Alt/Üst | Alt: 2,25
+1. Yarı 0,5 Alt/Üst | Üst: 1,40
+1. Yarı 1,5 Alt/Üst | Alt: 1,25
+1. Yarı 1,5 Alt/Üst | Üst: 2,60
+1. Yarı 2,5 Alt/Üst | Alt: 1,05
+1. Yarı 2,5 Alt/Üst | Üst: 4,75
+Evsahibi 1,5 Alt/Üst | Alt:
+Evsahibi 1,5 Alt/Üst | Üst:
+Tek/Çift | Tek: 1,70
+Tek/Çift | Çift: 1,60
+Maç Skoru | 1-0:
+Maç Skoru | 2-0:
+Maç Skoru | 2-1:
+Maç Skoru | 3-0:
+Maç Skoru | 3-1:
+Maç Skoru | 3-2:
+Maç Skoru | 4-0:
+Maç Skoru | 4-1:
+Maç Skoru | 4-2:
+Maç Skoru | 5-0:
+Maç Skoru | 5-1:
+Maç Skoru | 6-0:
+Maç Skoru | 0-0:
+Maç Skoru | 1-1:
+Maç Skoru | 2-2:
+Maç Skoru | 3-3:
+Maç Skoru | 0-1:
+Maç Skoru | 0-2:
+Maç Skoru | 1-2:
+Maç Skoru | 0-3:
+Maç Skoru | 1-3:
+Maç Skoru | 2-3:
+Maç Skoru | 0-4:
+Maç Skoru | 1-4:
+Maç Skoru | 2-4:
+Maç Skoru | 0-5:
+Maç Skoru | 1-5:
+Maç Skoru | 0-6:
+Maç Skoru | Diğer:
+Gol Atacak Takımlar | Yalnız 1:
+Gol Atacak Takımlar | Yalnız 2:
+Gol Atacak Takımlar | Her İkisi:
+Gol Atacak Takımlar | Hiçbiri:
+Daha Çok Gol Olacak Yarı | 1.Y: 2,75
+Daha Çok Gol Olacak Yarı | Eşit: 2,80
+Daha Çok Gol Olacak Yarı | 2.Y: 1,85
+Deplasman 1,5 Alt/Üst | Alt:
+Deplasman 1,5 Alt/Üst | Üst:
+Deplasman 2,5 Alt/Üst | Alt:
+Deplasman 2,5 Alt/Üst | Üst:
+Evsahibi 2,5 Alt/Üst | Alt:
+Evsahibi 2,5 Alt/Üst | Üst:
+Deplasman 0,5 Alt/Üst | Alt:
+Deplasman 0,5 Alt/Üst | Üst:
+6,5 Alt/Üst | Alt:
+6,5 Alt/Üst | Üst:
+Evsahibi Gol Yemez | Evet:
+Evsahibi Gol Yemez | Hayır:
+Deplasman Gol Yemez | Evet:
+Deplasman Gol Yemez | Hayır:
+(8,5) Korner Alt/Üst | Alt:
+(8,5) Korner Alt/Üst | Üst:
+(9,5) Korner Alt/Üst | Alt:
+(9,5) Korner Alt/Üst | Üst:
+(10,5) Korner Alt/Üst | Alt:
+(10,5) Korner Alt/Üst | Üst:
+1.Yarı (4,5) Korner Alt/Üst | Alt:
+1.Yarı (4,5) Korner Alt/Üst | Üst:
+1.Yarı (5,5) Korner Alt/Üst | Alt:
+1.Yarı (5,5) Korner Alt/Üst | Üst:
+En Çok Korner | 1:
+En Çok Korner | X:
+En Çok Korner | 2:
+1. Yarı En Çok Korner | 1:
+1. Yarı En Çok Korner | X:
+1. Yarı En Çok Korner | 2:
+İlk Korner | 1:
+İlk Korner | Olmaz:
+İlk Korner | 2:
+Toplam Korner Aralığı | 0-8:
+Toplam Korner Aralığı | 9-11:
+Toplam Korner Aralığı | 12+:
+(2,5) Kart Alt/Üst | Alt:
+(2,5) Kart Alt/Üst | Üst:
+(3,5) Kart Alt/Üst | Alt:
+(3,5) Kart Alt/Üst | Üst:
+Kırmızı Kart | Var:
+Kırmızı Kart | Yok:
+(11,5) Korner Alt/Üst | Alt:
+(11,5) Korner Alt/Üst | Üst:
+(12,5) Korner Alt/Üst | Alt:
+(12,5) Korner Alt/Üst | Üst:
+1.Yarı (6,5) Korner Alt/Üst | Alt:
+1.Yarı (6,5) Korner Alt/Üst | Üst:
+(1,5) Kart Alt/Üst | Alt:
+(1,5) Kart Alt/Üst | Üst:
+(4,5) Kart Alt/Üst | Alt:
+(4,5) Kart Alt/Üst | Üst:
+(5,5) Kart Alt/Üst | Alt:
+(5,5) Kart Alt/Üst | Üst:
+(6,5) Kart Alt/Üst | Alt:
+(6,5) Kart Alt/Üst | Üst:
+(7,5) Kart Alt/Üst | Alt:
+(7,5) Kart Alt/Üst | Üst:
+Evsahibi 0,5 Alt/Üst | Alt:
+Evsahibi 0,5 Alt/Üst | Üst:
+Evsahibi 3,5 Alt/Üst | Alt:
+Evsahibi 3,5 Alt/Üst | Üst:
+1. Yarı Korner Aralığı | 0-4:
+1. Yarı Korner Aralığı | 5-6:
+1. Yarı Korner Aralığı | 7+:
+Deplasman 3,5 Alt/Üst | Alt:
+Deplasman 3,5 Alt/Üst | Üst:
+1.Yarı (3,5) Korner Alt/Üst | Alt:
+1.Yarı (3,5) Korner Alt/Üst | Üst:
+(8,5) Kart Alt/Üst | Alt:
+(8,5) Kart Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:3) | 1:
+Handikaplı Maç Sonucu (0:3) | X:
+Handikaplı Maç Sonucu (0:3) | 2:
+Evsahibi 4,5 Alt/Üst | Alt:
+Evsahibi 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (3:0) | 1:
+Handikaplı Maç Sonucu (3:0) | X:
+Handikaplı Maç Sonucu (3:0) | 2:
+Deplasman 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:4) | 1:
+Handikaplı Maç Sonucu (0:4) | X:
+Handikaplı Maç Sonucu (0:4) | 2:
+Handikaplı Maç Sonucu (0:5) | 1:
+Handikaplı Maç Sonucu (0:5) | X:
+Handikaplı Maç Sonucu (0:5) | 2:
+Handikaplı Maç Sonucu (4:0) | 1:
+Handikaplı Maç Sonucu (4:0) | X:
+Handikaplı Maç Sonucu (4:0) | 2:
+7,5 Alt/Üst | Alt:
+7,5 Alt/Üst | Üst:
+1. Yarı Alt/Üst (3,5) | Alt:
+1. Yarı Alt/Üst (3,5) | Üst:
+Evsahibi Gol Yemeden Kazanır | Evet:
+Evsahibi Gol Yemeden Kazanır | Hayır:
+Deplasman Gol Yemeden Kazanır | Evet:
+Deplasman Gol Yemeden Kazanır | Hayır:
+(9,5) Kart Alt/Üst | Alt:
+(9,5) Kart Alt/Üst | Üst:
+1. Yarı Toplam Gol Sayısı | 0 Gol:
+1. Yarı Toplam Gol Sayısı | 1 Gol:
+1. Yarı Toplam Gol Sayısı | 2+ Gol:
+8,5 Alt/Üst | Alt:
+8,5 Alt/Üst | Üst:
+(7,5) Korner Alt/Üst | Alt:
+(7,5) Korner Alt/Üst | Üst:
+--- Satır ---
+Tarih: 01/09/2019
+Saat: 13:00
+Lig: Japonya J2 Lig
+Ev Sahibi: Renofa Yamaguchi
+Deplasman: Fagiano Okayama
+1y Skor: 0-1
+2y Skor: 1-1
+ Ms Skor: 1-2
+1y EvGol: 0
+1y DepGol: 1
+2y EvGol: 1
+2y DepGol: 1
+Ms EvGol: 1
+Ms DepGol: 2
+1YS: 2
+2YS: 0
+MSS: 2
+KGVY: VAR
+Tgol: 23
+TÇ: TEK
+MS2,5AÜ: ÜST
+Maç Sonucu | 1: 2,40
+Maç Sonucu | X: 2,95
+Maç Sonucu | 2: 2,25
+Çifte Şans | 1-X: 1,30
+Çifte Şans | 1-2: 1,20
+Çifte Şans | X-2: 1,25
+Handikaplı Maç Sonucu (0:2) | 1: 8,50
+Handikaplı Maç Sonucu (0:2) | X: 5,00
+Handikaplı Maç Sonucu (0:2) | 2: 1,08
+Handikaplı Maç Sonucu (0:1) | 1: 4,50
+Handikaplı Maç Sonucu (0:1) | X: 3,75
+Handikaplı Maç Sonucu (0:1) | 2: 1,25
+Handikaplı Maç Sonucu (1:0) | 1: 1,30
+Handikaplı Maç Sonucu (1:0) | X: 3,60
+Handikaplı Maç Sonucu (1:0) | 2: 3,90
+Handikaplı Maç Sonucu (2:0) | 1: 1,12
+Handikaplı Maç Sonucu (2:0) | X: 4,75
+Handikaplı Maç Sonucu (2:0) | 2: 7,50
+İlk Yarı/Maç Sonucu | 1/1: 3,75
+İlk Yarı/Maç Sonucu | 1/X: 10,00
+İlk Yarı/Maç Sonucu | 1/2: 20,00
+İlk Yarı/Maç Sonucu | X/1: 5,00
+İlk Yarı/Maç Sonucu | X/X: 4,40
+İlk Yarı/Maç Sonucu | X/2: 4,60
+İlk Yarı/Maç Sonucu | 2/1: 22,00
+İlk Yarı/Maç Sonucu | 2/X: 10,00
+İlk Yarı/Maç Sonucu | 2/2: 3,30
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Üst:
+İlk Gol | 1: 1,80
+İlk Gol | Olmaz: 5,25
+İlk Gol | 2: 1,70
+0,5 Alt/Üst | Alt: 5,25
+0,5 Alt/Üst | Üst: 1,02
+1,5 Alt/Üst | Alt: 3,00
+1,5 Alt/Üst | Üst: 1,20
+2,5 Alt/Üst | Alt: 1,75
+2,5 Alt/Üst | Üst: 1,65
+3,5 Alt/Üst | Alt: 1,30
+3,5 Alt/Üst | Üst: 2,55
+4,5 Alt/Üst | Alt: 1,08
+4,5 Alt/Üst | Üst: 4,00
+5,5 Alt/Üst | Alt: 1,02
+5,5 Alt/Üst | Üst: 5,25
+Karşılıklı Gol | Var: 1,55
+Karşılıklı Gol | Yok: 1,95
+Toplam Gol Aralığı | 0-1 Gol: 3,10
+Toplam Gol Aralığı | 2-3 Gol: 1,75
+Toplam Gol Aralığı | 4-5 Gol: 3,10
+Toplam Gol Aralığı | 6+ Gol: 10,00
+1. Yarı Sonucu | 1: 2,85
+1. Yarı Sonucu | X: 1,95
+1. Yarı Sonucu | 2: 2,60
+1. Yarı Çifte Şans | 1-X: 1,18
+1. Yarı Çifte Şans | 1-2: 1,30
+1. Yarı Çifte Şans | X-2: 1,15
+2. Yarı Sonucu | 1: 2,60
+2. Yarı Sonucu | X: 2,25
+2. Yarı Sonucu | 2: 2,40
+1. Yarı 0,5 Alt/Üst | Alt: 2,50
+1. Yarı 0,5 Alt/Üst | Üst: 1,30
+1. Yarı 1,5 Alt/Üst | Alt: 1,35
+1. Yarı 1,5 Alt/Üst | Üst: 2,30
+1. Yarı 2,5 Alt/Üst | Alt: 1,08
+1. Yarı 2,5 Alt/Üst | Üst: 4,25
+Evsahibi 1,5 Alt/Üst | Alt:
+Evsahibi 1,5 Alt/Üst | Üst:
+Tek/Çift | Tek: 1,70
+Tek/Çift | Çift: 1,60
+Maç Skoru | 1-0:
+Maç Skoru | 2-0:
+Maç Skoru | 2-1:
+Maç Skoru | 3-0:
+Maç Skoru | 3-1:
+Maç Skoru | 3-2:
+Maç Skoru | 4-0:
+Maç Skoru | 4-1:
+Maç Skoru | 4-2:
+Maç Skoru | 5-0:
+Maç Skoru | 5-1:
+Maç Skoru | 6-0:
+Maç Skoru | 0-0:
+Maç Skoru | 1-1:
+Maç Skoru | 2-2:
+Maç Skoru | 3-3:
+Maç Skoru | 0-1:
+Maç Skoru | 0-2:
+Maç Skoru | 1-2:
+Maç Skoru | 0-3:
+Maç Skoru | 1-3:
+Maç Skoru | 2-3:
+Maç Skoru | 0-4:
+Maç Skoru | 1-4:
+Maç Skoru | 2-4:
+Maç Skoru | 0-5:
+Maç Skoru | 1-5:
+Maç Skoru | 0-6:
+Maç Skoru | Diğer:
+Gol Atacak Takımlar | Yalnız 1:
+Gol Atacak Takımlar | Yalnız 2:
+Gol Atacak Takımlar | Her İkisi:
+Gol Atacak Takımlar | Hiçbiri:
+Daha Çok Gol Olacak Yarı | 1.Y: 2,70
+Daha Çok Gol Olacak Yarı | Eşit: 3,00
+Daha Çok Gol Olacak Yarı | 2.Y: 1,80
+Deplasman 1,5 Alt/Üst | Alt:
+Deplasman 1,5 Alt/Üst | Üst:
+Deplasman 2,5 Alt/Üst | Alt:
+Deplasman 2,5 Alt/Üst | Üst:
+Evsahibi 2,5 Alt/Üst | Alt:
+Evsahibi 2,5 Alt/Üst | Üst:
+Deplasman 0,5 Alt/Üst | Alt:
+Deplasman 0,5 Alt/Üst | Üst:
+6,5 Alt/Üst | Alt:
+6,5 Alt/Üst | Üst:
+Evsahibi Gol Yemez | Evet:
+Evsahibi Gol Yemez | Hayır:
+Deplasman Gol Yemez | Evet:
+Deplasman Gol Yemez | Hayır:
+(8,5) Korner Alt/Üst | Alt:
+(8,5) Korner Alt/Üst | Üst:
+(9,5) Korner Alt/Üst | Alt:
+(9,5) Korner Alt/Üst | Üst:
+(10,5) Korner Alt/Üst | Alt:
+(10,5) Korner Alt/Üst | Üst:
+1.Yarı (4,5) Korner Alt/Üst | Alt:
+1.Yarı (4,5) Korner Alt/Üst | Üst:
+1.Yarı (5,5) Korner Alt/Üst | Alt:
+1.Yarı (5,5) Korner Alt/Üst | Üst:
+En Çok Korner | 1:
+En Çok Korner | X:
+En Çok Korner | 2:
+1. Yarı En Çok Korner | 1:
+1. Yarı En Çok Korner | X:
+1. Yarı En Çok Korner | 2:
+İlk Korner | 1:
+İlk Korner | Olmaz:
+İlk Korner | 2:
+Toplam Korner Aralığı | 0-8:
+Toplam Korner Aralığı | 9-11:
+Toplam Korner Aralığı | 12+:
+(2,5) Kart Alt/Üst | Alt:
+(2,5) Kart Alt/Üst | Üst:
+(3,5) Kart Alt/Üst | Alt:
+(3,5) Kart Alt/Üst | Üst:
+Kırmızı Kart | Var:
+Kırmızı Kart | Yok:
+(11,5) Korner Alt/Üst | Alt:
+(11,5) Korner Alt/Üst | Üst:
+(12,5) Korner Alt/Üst | Alt:
+(12,5) Korner Alt/Üst | Üst:
+1.Yarı (6,5) Korner Alt/Üst | Alt:
+1.Yarı (6,5) Korner Alt/Üst | Üst:
+(1,5) Kart Alt/Üst | Alt:
+(1,5) Kart Alt/Üst | Üst:
+(4,5) Kart Alt/Üst | Alt:
+(4,5) Kart Alt/Üst | Üst:
+(5,5) Kart Alt/Üst | Alt:
+(5,5) Kart Alt/Üst | Üst:
+(6,5) Kart Alt/Üst | Alt:
+(6,5) Kart Alt/Üst | Üst:
+(7,5) Kart Alt/Üst | Alt:
+(7,5) Kart Alt/Üst | Üst:
+Evsahibi 0,5 Alt/Üst | Alt:
+Evsahibi 0,5 Alt/Üst | Üst:
+Evsahibi 3,5 Alt/Üst | Alt:
+Evsahibi 3,5 Alt/Üst | Üst:
+1. Yarı Korner Aralığı | 0-4:
+1. Yarı Korner Aralığı | 5-6:
+1. Yarı Korner Aralığı | 7+:
+Deplasman 3,5 Alt/Üst | Alt:
+Deplasman 3,5 Alt/Üst | Üst:
+1.Yarı (3,5) Korner Alt/Üst | Alt:
+1.Yarı (3,5) Korner Alt/Üst | Üst:
+(8,5) Kart Alt/Üst | Alt:
+(8,5) Kart Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:3) | 1:
+Handikaplı Maç Sonucu (0:3) | X:
+Handikaplı Maç Sonucu (0:3) | 2:
+Evsahibi 4,5 Alt/Üst | Alt:
+Evsahibi 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (3:0) | 1:
+Handikaplı Maç Sonucu (3:0) | X:
+Handikaplı Maç Sonucu (3:0) | 2:
+Deplasman 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:4) | 1:
+Handikaplı Maç Sonucu (0:4) | X:
+Handikaplı Maç Sonucu (0:4) | 2:
+Handikaplı Maç Sonucu (0:5) | 1:
+Handikaplı Maç Sonucu (0:5) | X:
+Handikaplı Maç Sonucu (0:5) | 2:
+Handikaplı Maç Sonucu (4:0) | 1:
+Handikaplı Maç Sonucu (4:0) | X:
+Handikaplı Maç Sonucu (4:0) | 2:
+7,5 Alt/Üst | Alt:
+7,5 Alt/Üst | Üst:
+1. Yarı Alt/Üst (3,5) | Alt:
+1. Yarı Alt/Üst (3,5) | Üst:
+Evsahibi Gol Yemeden Kazanır | Evet:
+Evsahibi Gol Yemeden Kazanır | Hayır:
+Deplasman Gol Yemeden Kazanır | Evet:
+Deplasman Gol Yemeden Kazanır | Hayır:
+(9,5) Kart Alt/Üst | Alt:
+(9,5) Kart Alt/Üst | Üst:
+1. Yarı Toplam Gol Sayısı | 0 Gol:
+1. Yarı Toplam Gol Sayısı | 1 Gol:
+1. Yarı Toplam Gol Sayısı | 2+ Gol:
+8,5 Alt/Üst | Alt:
+8,5 Alt/Üst | Üst:
+(7,5) Korner Alt/Üst | Alt:
+(7,5) Korner Alt/Üst | Üst:
+--- Satır ---
+Tarih: 01/09/2019
+Saat: 12:00
+Lig: Japonya J2 Lig
+Ev Sahibi: Tochigi SC
+Deplasman: Mito HollyHock
+1y Skor: 0-2
+2y Skor: 0-1
+ Ms Skor: 0-3
+1y EvGol: 0
+1y DepGol: 2
+2y EvGol: 0
+2y DepGol: 1
+Ms EvGol: 0
+Ms DepGol: 3
+1YS: 2
+2YS: 2
+MSS: 2
+KGVY: YOK
+Tgol: 23
+TÇ: TEK
+MS2,5AÜ: ÜST
+Maç Sonucu | 1: 4,60
+Maç Sonucu | X: 2,80
+Maç Sonucu | 2: 1,60
+Çifte Şans | 1-X: 1,55
+Çifte Şans | 1-2: 1,18
+Çifte Şans | X-2: 1,08
+Handikaplı Maç Sonucu (0:2) | 1: 17,00
+Handikaplı Maç Sonucu (0:2) | X: 5,00
+Handikaplı Maç Sonucu (0:2) | 2:
+Handikaplı Maç Sonucu (0:1) | 1: 12,00
+Handikaplı Maç Sonucu (0:1) | X: 4,25
+Handikaplı Maç Sonucu (0:1) | 2: 1,08
+Handikaplı Maç Sonucu (1:0) | 1: 1,85
+Handikaplı Maç Sonucu (1:0) | X: 2,85
+Handikaplı Maç Sonucu (1:0) | 2: 2,80
+Handikaplı Maç Sonucu (2:0) | 1: 1,20
+Handikaplı Maç Sonucu (2:0) | X: 3,90
+Handikaplı Maç Sonucu (2:0) | 2: 5,75
+İlk Yarı/Maç Sonucu | 1/1: 9,50
+İlk Yarı/Maç Sonucu | 1/X: 15,00
+İlk Yarı/Maç Sonucu | 1/2: 22,00
+İlk Yarı/Maç Sonucu | X/1: 7,50
+İlk Yarı/Maç Sonucu | X/X: 3,50
+İlk Yarı/Maç Sonucu | X/2: 3,10
+İlk Yarı/Maç Sonucu | 2/1: 35,00
+İlk Yarı/Maç Sonucu | 2/X: 12,00
+İlk Yarı/Maç Sonucu | 2/2: 2,35
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (1,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (1,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (2,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (2,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (3,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (3,5) Alt/Üst | 2 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Alt:
+Maç Sonucu ve (4,5) Alt/Üst | 1 ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | X ve Üst:
+Maç Sonucu ve (4,5) Alt/Üst | 2 ve Üst:
+İlk Gol | 1: 2,75
+İlk Gol | Olmaz: 4,25
+İlk Gol | 2: 1,45
+0,5 Alt/Üst | Alt: 4,25
+0,5 Alt/Üst | Üst: 1,08
+1,5 Alt/Üst | Alt: 1,95
+1,5 Alt/Üst | Üst: 1,45
+2,5 Alt/Üst | Alt: 1,35
+2,5 Alt/Üst | Üst: 2,35
+3,5 Alt/Üst | Alt: 1,08
+3,5 Alt/Üst | Üst: 3,90
+4,5 Alt/Üst | Alt: 1,02
+4,5 Alt/Üst | Üst: 5,50
+5,5 Alt/Üst | Alt:
+5,5 Alt/Üst | Üst:
+Karşılıklı Gol | Var: 2,25
+Karşılıklı Gol | Yok: 1,40
+Toplam Gol Aralığı | 0-1 Gol: 1,95
+Toplam Gol Aralığı | 2-3 Gol: 1,75
+Toplam Gol Aralığı | 4-5 Gol: 5,00
+Toplam Gol Aralığı | 6+ Gol: 35,00
+1. Yarı Sonucu | 1: 5,25
+1. Yarı Sonucu | X: 1,70
+1. Yarı Sonucu | 2: 2,15
+1. Yarı Çifte Şans | 1-X: 1,20
+1. Yarı Çifte Şans | 1-2: 1,35
+1. Yarı Çifte Şans | X-2: 1,05
+2. Yarı Sonucu | 1: 4,60
+2. Yarı Sonucu | X: 2,00
+2. Yarı Sonucu | 2: 1,90
+1. Yarı 0,5 Alt/Üst | Alt: 2,00
+1. Yarı 0,5 Alt/Üst | Üst: 1,50
+1. Yarı 1,5 Alt/Üst | Alt: 1,18
+1. Yarı 1,5 Alt/Üst | Üst: 3,10
+1. Yarı 2,5 Alt/Üst | Alt: 1,02
+1. Yarı 2,5 Alt/Üst | Üst: 5,25
+Evsahibi 1,5 Alt/Üst | Alt:
+Evsahibi 1,5 Alt/Üst | Üst:
+Tek/Çift | Tek: 1,70
+Tek/Çift | Çift: 1,60
+Maç Skoru | 1-0:
+Maç Skoru | 2-0:
+Maç Skoru | 2-1:
+Maç Skoru | 3-0:
+Maç Skoru | 3-1:
+Maç Skoru | 3-2:
+Maç Skoru | 4-0:
+Maç Skoru | 4-1:
+Maç Skoru | 4-2:
+Maç Skoru | 5-0:
+Maç Skoru | 5-1:
+Maç Skoru | 6-0:
+Maç Skoru | 0-0:
+Maç Skoru | 1-1:
+Maç Skoru | 2-2:
+Maç Skoru | 3-3:
+Maç Skoru | 0-1:
+Maç Skoru | 0-2:
+Maç Skoru | 1-2:
+Maç Skoru | 0-3:
+Maç Skoru | 1-3:
+Maç Skoru | 2-3:
+Maç Skoru | 0-4:
+Maç Skoru | 1-4:
+Maç Skoru | 2-4:
+Maç Skoru | 0-5:
+Maç Skoru | 1-5:
+Maç Skoru | 0-6:
+Maç Skoru | Diğer:
+Gol Atacak Takımlar | Yalnız 1:
+Gol Atacak Takımlar | Yalnız 2:
+Gol Atacak Takımlar | Her İkisi:
+Gol Atacak Takımlar | Hiçbiri:
+Daha Çok Gol Olacak Yarı | 1.Y: 2,85
+Daha Çok Gol Olacak Yarı | Eşit: 2,60
+Daha Çok Gol Olacak Yarı | 2.Y: 1,95
+Deplasman 1,5 Alt/Üst | Alt:
+Deplasman 1,5 Alt/Üst | Üst:
+Deplasman 2,5 Alt/Üst | Alt:
+Deplasman 2,5 Alt/Üst | Üst:
+Evsahibi 2,5 Alt/Üst | Alt:
+Evsahibi 2,5 Alt/Üst | Üst:
+Deplasman 0,5 Alt/Üst | Alt:
+Deplasman 0,5 Alt/Üst | Üst:
+6,5 Alt/Üst | Alt:
+6,5 Alt/Üst | Üst:
+Evsahibi Gol Yemez | Evet:
+Evsahibi Gol Yemez | Hayır:
+Deplasman Gol Yemez | Evet:
+Deplasman Gol Yemez | Hayır:
+(8,5) Korner Alt/Üst | Alt:
+(8,5) Korner Alt/Üst | Üst:
+(9,5) Korner Alt/Üst | Alt:
+(9,5) Korner Alt/Üst | Üst:
+(10,5) Korner Alt/Üst | Alt:
+(10,5) Korner Alt/Üst | Üst:
+1.Yarı (4,5) Korner Alt/Üst | Alt:
+1.Yarı (4,5) Korner Alt/Üst | Üst:
+1.Yarı (5,5) Korner Alt/Üst | Alt:
+1.Yarı (5,5) Korner Alt/Üst | Üst:
+En Çok Korner | 1:
+En Çok Korner | X:
+En Çok Korner | 2:
+1. Yarı En Çok Korner | 1:
+1. Yarı En Çok Korner | X:
+1. Yarı En Çok Korner | 2:
+İlk Korner | 1:
+İlk Korner | Olmaz:
+İlk Korner | 2:
+Toplam Korner Aralığı | 0-8:
+Toplam Korner Aralığı | 9-11:
+Toplam Korner Aralığı | 12+:
+(2,5) Kart Alt/Üst | Alt:
+(2,5) Kart Alt/Üst | Üst:
+(3,5) Kart Alt/Üst | Alt:
+(3,5) Kart Alt/Üst | Üst:
+Kırmızı Kart | Var:
+Kırmızı Kart | Yok:
+(11,5) Korner Alt/Üst | Alt:
+(11,5) Korner Alt/Üst | Üst:
+(12,5) Korner Alt/Üst | Alt:
+(12,5) Korner Alt/Üst | Üst:
+1.Yarı (6,5) Korner Alt/Üst | Alt:
+1.Yarı (6,5) Korner Alt/Üst | Üst:
+(1,5) Kart Alt/Üst | Alt:
+(1,5) Kart Alt/Üst | Üst:
+(4,5) Kart Alt/Üst | Alt:
+(4,5) Kart Alt/Üst | Üst:
+(5,5) Kart Alt/Üst | Alt:
+(5,5) Kart Alt/Üst | Üst:
+(6,5) Kart Alt/Üst | Alt:
+(6,5) Kart Alt/Üst | Üst:
+(7,5) Kart Alt/Üst | Alt:
+(7,5) Kart Alt/Üst | Üst:
+Evsahibi 0,5 Alt/Üst | Alt:
+Evsahibi 0,5 Alt/Üst | Üst:
+Evsahibi 3,5 Alt/Üst | Alt:
+Evsahibi 3,5 Alt/Üst | Üst:
+1. Yarı Korner Aralığı | 0-4:
+1. Yarı Korner Aralığı | 5-6:
+1. Yarı Korner Aralığı | 7+:
+Deplasman 3,5 Alt/Üst | Alt:
+Deplasman 3,5 Alt/Üst | Üst:
+1.Yarı (3,5) Korner Alt/Üst | Alt:
+1.Yarı (3,5) Korner Alt/Üst | Üst:
+(8,5) Kart Alt/Üst | Alt:
+(8,5) Kart Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:3) | 1:
+Handikaplı Maç Sonucu (0:3) | X:
+Handikaplı Maç Sonucu (0:3) | 2:
+Evsahibi 4,5 Alt/Üst | Alt:
+Evsahibi 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (3:0) | 1:
+Handikaplı Maç Sonucu (3:0) | X:
+Handikaplı Maç Sonucu (3:0) | 2:
+Deplasman 4,5 Alt/Üst | Üst:
+Handikaplı Maç Sonucu (0:4) | 1:
+Handikaplı Maç Sonucu (0:4) | X:
+Handikaplı Maç Sonucu (0:4) | 2:
+Handikaplı Maç Sonucu (0:5) | 1:
+Handikaplı Maç Sonucu (0:5) | X:
+Handikaplı Maç Sonucu (0:5) | 2:
+Handikaplı Maç Sonucu (4:0) | 1:
+Handikaplı Maç Sonucu (4:0) | X:
+Handikaplı Maç Sonucu (4:0) | 2:
+7,5 Alt/Üst | Alt:
+7,5 Alt/Üst | Üst:
+1. Yarı Alt/Üst (3,5) | Alt:
+1. Yarı Alt/Üst (3,5) | Üst:
+Evsahibi Gol Yemeden Kazanır | Evet:
+Evsahibi Gol Yemeden Kazanır | Hayır:
+Deplasman Gol Yemeden Kazanır | Evet:
+Deplasman Gol Yemeden Kazanır | Hayır:
+(9,5) Kart Alt/Üst | Alt:
+(9,5) Kart Alt/Üst | Üst:
+1. Yarı Toplam Gol Sayısı | 0 Gol:
+1. Yarı Toplam Gol Sayısı | 1 Gol:
+1. Yarı Toplam Gol Sayısı | 2+ Gol:
+8,5 Alt/Üst | Alt:
+8,5 Alt/Üst | Üst:
+(7,5) Korner Alt/Üst | Alt:
+(7,5) Korner Alt/Üst | Üst:
+
+Toplam veri satırı: 226739
