@@ -568,3 +568,87 @@ mod tests {
         assert_eq!(parse_date("23.12.2026").as_deref(), Some("2026-12-23"));
     }
 }
+
+
+/// Read-only comparison of the source CSV and an existing SQLite import.
+pub fn audit_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
+    use rusqlite::OpenFlags;
+
+    let file = File::open(csv_path)
+        .with_context(|| format!("CSV açılamadı: {}", csv_path.display()))?;
+    let mut reader = ReaderBuilder::new()
+        .delimiter(b';')
+        .has_headers(true)
+        .flexible(true)
+        .from_reader(file);
+    let headers = reader.headers()?.clone();
+    let schema = validate_headers(&headers)?;
+
+    let mut rows = 0_u64;
+    let mut malformed_rows = 0_u64;
+    let mut valid_odds = 0_u64;
+    let mut blank_odds = 0_u64;
+    let mut rejected_odds = 0_u64;
+
+    for (index, result) in reader.records().enumerate() {
+        let source_row = index + 2;
+        let record = result.with_context(|| format!("CSV satır {source_row} okunamadı"))?;
+        rows += 1;
+        if record.len() != headers.len() {
+            malformed_rows += 1;
+            continue;
+        }
+        for market in &schema.markets {
+            let raw = record.get(market.index).unwrap_or("").trim();
+            if raw.is_empty() {
+                blank_odds += 1;
+            } else if parse_odd(raw).is_some() {
+                valid_odds += 1;
+            } else {
+                rejected_odds += 1;
+            }
+        }
+    }
+
+    let connection = rusqlite::Connection::open_with_flags(
+        db_path,
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    ).with_context(|| format!("Veritabanı salt okunur açılamadı: {}", db_path.display()))?;
+
+    let db_matches: i64 = connection.query_row("SELECT COUNT(*) FROM matches", [], |r| r.get(0))?;
+    let db_odds: i64 = connection.query_row("SELECT COUNT(*) FROM odds", [], |r| r.get(0))?;
+    let db_min_row: Option<i64> = connection.query_row("SELECT MIN(source_row) FROM matches", [], |r| r.get(0))?;
+    let db_max_row: Option<i64> = connection.query_row("SELECT MAX(source_row) FROM matches", [], |r| r.get(0))?;
+    let db_quarantine: i64 = connection.query_row("SELECT COUNT(*) FROM import_quarantine", [], |r| r.get(0))?;
+
+    let match_count_ok = db_matches == rows as i64 && malformed_rows == 0;
+    let odds_count_ok = db_odds == valid_odds as i64;
+    let source_rows_ok = if rows == 0 {
+        db_matches == 0
+    } else {
+        db_min_row == Some(2) && db_max_row == Some(rows as i64 + 1)
+    };
+
+    println!("EXOR ANALYTICS — CSV / SQLITE VERİ HAZIRLIK DENETİMİ");
+    println!("CSV kolon sayısı    : {}", headers.len());
+    println!("Metadata kolonu     : {}", META_HEADERS.len());
+    println!("Market/oran kolonu  : {}", schema.markets.len());
+    println!("CSV veri satırı     : {rows}");
+    println!("Bozuk kolonlu satır : {malformed_rows}");
+    println!("Geçerli oran hücresi: {valid_odds}");
+    println!("Boş oran hücresi    : {blank_odds}");
+    println!("Reddedilen oran     : {rejected_odds}");
+    println!("SQLite maç          : {db_matches} [{}]", if match_count_ok { "OK" } else { "UYUŞMAZ" });
+    println!("SQLite oran         : {db_odds} [{}]", if odds_count_ok { "OK" } else { "UYUŞMAZ" });
+    println!("SQLite kaynak satır : {:?} — {:?} [{}]", db_min_row, db_max_row, if source_rows_ok { "OK" } else { "UYUŞMAZ" });
+    println!("SQLite karantina    : {db_quarantine}");
+
+    let all_ok = headers.len() == META_HEADERS.len() + 233
+        && malformed_rows == 0
+        && match_count_ok
+        && odds_count_ok
+        && source_rows_ok;
+    ensure!(all_ok, "CSV / SQLite denetimi başarısız. Kaynak veya veritabanı sayımları uyuşmuyor.");
+    println!("\nDURUM: BAŞARILI — CSV ve SQLite kayıt sayıları eşleşiyor.");
+    Ok(())
+}
