@@ -116,13 +116,6 @@ fn import_record(
     let first_result = normalize_result(get(14));
     let second_result = normalize_result(get(15));
     let full_result = normalize_result(get(16));
-    let total_goals_group = total_goals.map(|goals| match goals {
-        0..=1 => "TG01",
-        2..=3 => "TG23",
-        4..=5 => "TG45",
-        _ => "TG6+",
-    });
-
     let btts = match get(17).to_uppercase().as_str() {
         "VAR" => Some(1_i64),
         "YOK" => Some(0_i64),
@@ -139,6 +132,13 @@ fn import_record(
             _ => None,
         },
     };
+
+    let total_goals_group = total_goals.map(|goals| match goals {
+        0..=1 => "TG01",
+        2..=3 => "TG23",
+        4..=5 => "TG45",
+        _ => "TG6+",
+    });
 
     match_stmt.execute(params![
         source_row, date, get(1), get(2), get(3), get(4),
@@ -196,8 +196,8 @@ pub fn import_csv(csv_path: &Path, db_path: &Path) -> Result<()> {
         "INSERT INTO matches(source_row,match_date,kickoff,league,home_team,away_team,
          ht_score_raw,second_half_score_raw,ft_score_raw,ht_home_goals,ht_away_goals,
          second_half_home_goals,second_half_away_goals,ft_home_goals,ft_away_goals,
-         first_half_result,second_half_result,full_time_result,total_goals,both_teams_scored)
-         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20)"
+         first_half_result,second_half_result,full_time_result,total_goals,total_goals_group,both_teams_scored)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21)"
     )?;
     let mut odds_stmt = tx.prepare(
         "INSERT INTO odds(match_id,market,outcome,odd) VALUES (?1,?2,?3,?4)"
