@@ -1,4 +1,4 @@
-use anyhow::{bail, Context, Result};
+use anyhow::{bail, ensure, Context, Result};
 use csv::{ReaderBuilder, StringRecord};
 use rusqlite::{params, Transaction};
 use std::{collections::HashMap, fs::File, path::Path};
